@@ -169,7 +169,7 @@
                 🌱 姜俊哲 · 嵌入式通关手帐 (C语言 & DSP系统)
               </h1>
               <p class="text-xs sm:text-sm text-[var(--muted-foreground,#64748b)] mt-1.5">
-                中南大学测控技术与仪器 · 起点 2026-10-26 · 10项练习通关 · 3篇手写源码 · 15篇学习日志连载
+                中南大学测控技术与仪器 · 起点 2026-10-26 · 10项练习通关 · 18篇学习日志连载 · STM32H743 Stage 1-2 通关
               </p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
@@ -222,7 +222,7 @@
     <!-- 导航标签页 -->
     <div class="flex items-center gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-2 text-sm overflow-x-auto custom-scrollbar">
         <button onclick="switchTab('checkin')" id="tabBtn-checkin" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg font-medium transition-colors bg-[var(--primary,#0284c7)] text-white shadow-sm flex items-center gap-1.5">
-          <span>✅</span> 每日学习打卡 (原版看板) <span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-bold" id="badge_streak">15天</span>
+          <span>✅</span> 每日学习打卡 (原版看板) <span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-bold" id="badge_streak">18天</span>
         </button>
         <button onclick="switchTab('jjz')" id="tabBtn-jjz" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg font-medium transition-colors text-[var(--muted-foreground,#64748b)] hover:bg-[var(--card,#ffffff)] flex items-center gap-1.5">
           <span>🎯</span> 姜俊哲 · 实战与代码 <span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-bold">10/10</span>
@@ -895,15 +895,109 @@ void print_frame(unsigned char* buf, int len)
         <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
           <div>
             <h2 class="text-base font-bold text-[var(--foreground,#0f172a)] flex items-center gap-2">
-              <span>📅</span> 姜俊哲 · 每日真实学习日志 (15 篇连载)
+              <span>📅</span> 姜俊哲 · 每日真实学习日志 (18 篇连载)
             </h2>
-            <p class="text-xs text-[var(--muted-foreground,#64748b)] mt-0.5">从 2026-11-10 到 2026-11-24，每日手写代码记录、真实踩坑与复盘</p>
+            <p class="text-xs text-[var(--muted-foreground,#64748b)] mt-0.5">从 2026-11-10 到 2026-12-13，覆盖 C 语言手敲 + STM32H743 硬件实战 Stage 1-2</p>
           </div>
           <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300">
-            全部 15 篇已同步归档
+            全部 18 篇已同步归档
           </span>
         </div>
         <div class="space-y-3.5">
+
+    <div class="border border-[var(--card-border,#e2e8f0)] bg-[var(--card,#ffffff)] rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">📅 2026-12-13 · STM32H743</span>
+          <span class="text-xs text-[var(--muted-foreground,#64748b)]">文件名: 2026-12-13.md</span>
+        </div>
+        <button onclick="toggleLogDetail('log_dec_13')" class="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer">
+          <span>展开全文</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[var(--foreground,#0f172a)] leading-relaxed bg-[var(--background,#f8fafc)] p-3 rounded-lg border border-[var(--card-border,#e2e8f0)] font-sans">
+        - **I2C 协议深度理解**： - **硬件安全机制**：彻底明白为什么 I2C 引脚必须配置为 **`GPIO_MODE_AF_OD`（复用开漏输出）+ 上拉电阻**实现“线与”逻辑，从而避免一主多从总线上推挽对撞短路烧毁引脚； - **交通规则与波形**：掌握 **`SCL=0` 改数据、`SCL=1` 锁存采样**，以...
+      </p>
+      <div id="log_dec_13" class="hidden mt-3 pt-3 border-t border-[var(--card-border,#e2e8f0)]">
+        <pre class="text-xs font-mono bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-96 custom-scrollbar"># 嵌入式 STM32 学习日志 · 2026-12-13
+
+## 今日核心推进：I2C 总线底层协议彻底贯通 &amp; 三大总线体系复盘
+- **I2C 协议深度理解**：
+  - **硬件安全机制**：彻底明白为什么 I2C 引脚必须配置为 **`GPIO_MODE_AF_OD`（复用开漏输出）+ 上拉电阻**实现“线与”逻辑，从而避免一主多从总线上推挽对撞短路烧毁引脚；
+  - **交通规则与波形**：掌握 **`SCL=0` 改数据、`SCL=1` 锁存采样**，以及 `SCL=1` 期间 `SDA` 跳变构成唯一边界暗号（START `1→0` / STOP `0→1`）；
+  - **寻址与应答**：理解 7 位从机地址必须左移 1 位留出读写位（`0x44 &lt;&lt; 1`），第 9 个时钟由接收方回复 `ACK(0)/NACK(1)`，以及读最后一个字节发 `NACK` 防止总线锁死；
+  - **进阶黑科技**：理解**时钟延展（Clock Stretching）**从机拉低 `SCL` 喊暂停机制，以及多主机**总线无损仲裁**。
+- **通信协议体系对比沉淀**：
+  - 系统对比 `UART`（异步全双工、波特率）、`I2C`（同步半双工、7位寻址）、`SPI`（高速同步全双工、CS片选），为接下来的 Stage 3 报警控制及 Stage 4 RS485 Modbus、Stage 5/6 SPI 屏幕与以太网做好充足理论铺垫。
+</pre>
+      </div>
+    </div>
+
+    <div class="border border-[var(--card-border,#e2e8f0)] bg-[var(--card,#ffffff)] rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">📅 2026-12-12 · STM32H743</span>
+          <span class="text-xs text-[var(--muted-foreground,#64748b)]">文件名: 2026-12-12.md</span>
+        </div>
+        <button onclick="toggleLogDetail('log_dec_12')" class="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer">
+          <span>展开全文</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[var(--foreground,#0f172a)] leading-relaxed bg-[var(--background,#f8fafc)] p-3 rounded-lg border border-[var(--card-border,#e2e8f0)] font-sans">
+        - **Stage 1 底层源码与原理彻底吃透**： - 精读工程 `stm32h743xx.h` 理解存储器地址映射（`#define GPIOH ((GPIO_TypeDef *) GPIOH_BASE)`）； - 精读 `HAL_GPIO_TogglePin` 源码，掌握 **`BSRR` 32位原子置位/清零寄存器**与...
+      </p>
+      <div id="log_dec_12" class="hidden mt-3 pt-3 border-t border-[var(--card-border,#e2e8f0)]">
+        <pre class="text-xs font-mono bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-96 custom-scrollbar"># 嵌入式 STM32 学习日志 · 2026-12-12
+
+## 今日核心推进：底层源码深挖 + 江协科技全套笔记 + Stage 2 SHT30 温湿度曲线跑通
+- **Stage 1 底层源码与原理彻底吃透**：
+  - 精读工程 `stm32h743xx.h` 理解存储器地址映射（`#define GPIOH ((GPIO_TypeDef *) GPIOH_BASE)`）；
+  - 精读 `HAL_GPIO_TogglePin` 源码，掌握 **`BSRR` 32位原子置位/清零寄存器**与推挽 MOS 管开关原理；
+  - 精读 `SysTick_Handler` 与 `HAL_Delay` 源码，掌握 **无符号整型减法回绕防 49.7 天溢出技巧**；
+  - 掌握 USART 异步帧结构（起始位 + 8位低位在前 + 停止位）、16 倍过采样三取二抗干扰及 `TDR/RDR` 双缓冲。
+- **系统学习笔记沉淀**：
+  - 结合 B 站江协科技《STM32入门教程-2023版》（BV1th411z7sn，50集）整理出第 1~15 章“学霸手记版”详细原理笔记（含标准库↔HAL库对照），并转换为支持导航窗格跳转的 **WPS `.docx` 文档**。
+- **Stage 2 实战通关（SHT30 温湿度采集）**：
+  - 将 SHT30 接入反客核心板空闲 I2C1 引脚 **`PB8 (SCL)` / `PB9 (SDA)`**（避开被 Flash 占用的 PB6）；
+  - 编写 `SHT30_Read()` 发送 `0x2400` 测量指令，延时 20ms 读取 6 字节并拼接换算温湿度；
+  - 调试成功读取室温 **`29.01 ℃`**、湿度 **`55.13 %RH`**，并在 **VOFA+ `FireWater`** 引擎下实时绘制出双通道哈气动态响应波形曲线！
+</pre>
+      </div>
+    </div>
+
+    <div class="border border-[var(--card-border,#e2e8f0)] bg-[var(--card,#ffffff)] rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">📅 2026-12-11 · STM32H743</span>
+          <span class="text-xs text-[var(--muted-foreground,#64748b)]">文件名: 2026-12-11.md</span>
+        </div>
+        <button onclick="toggleLogDetail('log_dec_11')" class="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer">
+          <span>展开全文</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[var(--foreground,#0f172a)] leading-relaxed bg-[var(--background,#f8fafc)] p-3 rounded-lg border border-[var(--card-border,#e2e8f0)] font-sans">
+        - **硬件就位**：工业机柜环境监护系统极简硬件套件除 10kΩ 电位器外全部到位（反客 `FK743M2-IIT6` 核心板、CMSIS-DAP、SHT30、W5500、ILI9341、RS485、5V 继电器与有源蜂鸣器）。 - **原理图精读与引脚避坑**： - 确认反客核心板芯片型号为 `STM32H743IIT6`（...
+      </p>
+      <div id="log_dec_11" class="hidden mt-3 pt-3 border-t border-[var(--card-border,#e2e8f0)]">
+        <pre class="text-xs font-mono bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-96 custom-scrollbar"># 嵌入式 STM32 学习日志 · 2026-12-11
+
+## 今日核心推进：STM32H743IIT6 开箱与 Stage 1 点灯串口全通关
+- **硬件就位**：工业机柜环境监护系统极简硬件套件除 10kΩ 电位器外全部到位（反客 `FK743M2-IIT6` 核心板、CMSIS-DAP、SHT30、W5500、ILI9341、RS485、5V 继电器与有源蜂鸣器）。
+- **原理图精读与引脚避坑**：
+  - 确认反客核心板芯片型号为 `STM32H743IIT6`（176 脚），并非通用 `VIT6`；
+  - 确认板载用户蓝灯（LED3）位于 **`PH7`**（低电平有效 `GPIO_PIN_RESET` 点亮），主晶振 **`25MHz`**；
+  - 排查出板载 QSPI Flash (W25Q64) 已占用 `PB2/PB6/PD11~13/PE2`，SDMMC1 占用 `PC8~12/PD2`，重新规划整套无冲突引脚表；
+  - 遵循官方供电提示：使用 Type-C 5V 给核心板独立供电，CMSIS-DAP 仅接 `GND / SWDIO / SWCLK` 与交叉串口线 `U_RX↔TX(PA9) / U_TX↔RX(PA10)`。
+- **工具链排雷与工程打通**：
+  - 使用 CubeMX 配置 `Trace and Debug -&gt; Serial Wire`、RCC `25MHz -&gt; 400MHz` 主频、`USART1 (115200)`；
+  - 解决新版 Keil MDK 缺少 AC5 编译器报错，切换至 **`ARM Compiler V6 (ARMCLANG)`** 并勾选 **`Use MicroLIB`**；
+  - 解决散装杜邦端子裸露金属短路安全隐患，成功烧录 `Programming Done. Verify OK.`，板载蓝灯闪烁并通过 `COM17` 在 **VOFA+ 1.3.10** 收到 `Hello STM32H743! LED Toggled!` 心跳日志！
+</pre>
+      </div>
+    </div>
           
     <div class="border border-[var(--card-border,#e2e8f0)] bg-[var(--card,#ffffff)] rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
       <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
@@ -2121,13 +2215,13 @@ int main() {
       { id: "fut_12", stage: 3, text: "自定义分块 OTA 协议与 A/B 分区试启动(Trial Boot)回滚" }
     ];
 
-    const DEFAULT_KNOWLEDGE = [{"id": "k_init_1", "type": "pitfall", "chapter": "第3章 判断分支", "title": "if(a = 5) 误将赋值运算符 '=' 当作比较 '=='", "wrong": "int a = 0;\nif (a = 5) { // 永远为真！因为 (a = 5) 表达式的值是 5\n    printf(\"等于5\");\n}", "right": "int a = 0;\nif (a == 5) { // 必须使用双等号 == 比较\n    printf(\"等于5\");\n}\n// 高手防呆写法：if (5 == a)，误写为 5 = a 会直接编译报错！", "note": "单等号是赋值，双等号是逻辑相等比较。C 语言非零即为真，a=5 导致条件永远成立。", "mastered": true, "createdAt": "2026-11-13"}, {"id": "k_init_2", "type": "pitfall", "chapter": "第2章 变量与计算", "title": "scanf 漏加取地址符 '&' 导致程序崩溃闪退", "wrong": "int num;\nscanf(\"%d\", num); // 危险！未加 &，传的是随机值当地址，触发野指针写入！", "right": "int num;\nscanf(\"%d\", &num); // 必须传 &num 变量的内存地址", "note": "scanf 是让函数去修改你变量的值，必须告知函数变量的具体内存门牌号（&num）。", "mastered": true, "createdAt": "2026-11-11"}, {"id": "k_init_3", "type": "pitfall", "chapter": "第4章 循环与控制", "title": "scanf(\" %c\", &op) 漏写前导空格导致读取残留换行符", "wrong": "scanf(\"%d\", &num);\nscanf(\"%c\", &op); // 瞬间跳过！因为读到了上一步回车留下的 '\\n'", "right": "scanf(\"%d\", &num);\nscanf(\" %c\", &op); // %c 前必须加一个空格，用于吃掉所有空白字符和换行！", "note": "%c 不会自动跳过前导空白符。在做计算器 P6 题时踩过此深坑，终身难忘！", "mastered": true, "createdAt": "2026-11-14"}, {"id": "k_init_4", "type": "pitfall", "chapter": "第1章 基础与运算", "title": "9/5 整数除法截断丢失精度陷阱", "wrong": "float c = (f - 32) * 5 / 9; // 5/9 整数相除直接截断为 0！计算结果永远为 0", "right": "float c = (f - 32.0f) * 5.0f / 9.0f; // 必须至少有一个操作数带小数点浮点化", "note": "整数除法不进行四舍五入直接舍弃小数。写常数运算时牢记 9.0 / 5.0。", "mastered": true, "createdAt": "2026-11-12"}, {"id": "k_init_5", "type": "pitfall", "chapter": "第4章 函数与数组", "title": "数组作为函数形参退化为指针丢失长度信息", "wrong": "void printArr(int a[]) {\n    int n = sizeof(a) / sizeof(a[0]); // 致命错误！此时 sizeof(a) 是指针大小(4或8字节)！\n}", "right": "void printArr(int a[], int len) {\n    for (int i = 0; i < len; i++) { ... }\n} // 必须通过第二个形参显式传递数组长度！", "note": "一维数组作为形参时在编译期完全退化为指针常量，函数内部无法感知数组真实元素个数。", "mastered": true, "createdAt": "2026-11-20"}, {"id": "k_init_6", "type": "pitfall", "chapter": "第8章 数组", "title": "数组下标越界访问：访问了 a[长度]", "wrong": "int a[10];\nfor (int i = 0; i <= 10; i++) { // 错误！i=10 时越界！\n    a[i] = 0;\n}", "right": "int a[10];\nfor (int i = 0; i < 10; i++) { // 正确：有效下标严格为 0 到 9\n    a[i] = 0;\n}", "note": "C 语言中定义大小为 N 的数组，有效下标区间严格为 0 到 N-1。访问 a[N] 会踩踏相邻栈内存。", "mastered": true, "createdAt": "2026-11-15"}, {"id": "k_init_7", "type": "pitfall", "chapter": "第3章 防御式编程", "title": "简易计算器除法忘做除数判零导致 CPU 异常崩溃", "wrong": "case '/':\n    res = a / b;\n    break;", "right": "case '/':\n    if (b == 0) {\n        printf(\"错误：除数不能为0！\\n\");\n        return -1;\n    }\n    res = (double)a / b;\n    break;", "note": "嵌入式工业代码第一铁律：做除法或求模之前，第一句必须校验分母非零。", "mastered": true, "createdAt": "2026-11-14"}, {"id": "k_init_8", "type": "pitfall", "chapter": "第4章 循环统计", "title": "成绩统计极值初值盲目赋 0 导致负数/特定边界失效", "wrong": "int max = 0; // 若成绩存在负数或全部小于0，max 永远无法更新！\nfor(int i=0; i<5; i++) if(scores[i] > max) max = scores[i];", "right": "int max = scores[0]; // 必须使用数组第一个有效元素初始化极值\nint min = scores[0];\nfor(int i=1; i<5; i++) { ... }", "note": "极值统计算法标准范式：首元素赋初值，循环从下标 1 开始比较。", "mastered": true, "createdAt": "2026-11-15"}, {"id": "k_init_9", "type": "key", "chapter": "嵌入式底层核心", "title": "STM32 寄存器位操作三件套（置位、清位、取位）", "wrong": "GPIOA->ODR = 0x0020; // 错误！直接赋值会强行覆盖破坏其它引脚的输出电平！", "right": "GPIOA->ODR |= (1 << 5);    // 置位：点亮 PA5\nGPIOA->ODR &= ~(1 << 5);   // 清位：熄灭 PA5\nif (GPIOA->IDR & (1 << 3)) // 取位：读取 PA3 输入状态", "note": "位运算是单片机底层驱动开发的基本功，|= 用于置 1，&=~ 用于清 0，& 用于判断位状态。", "mastered": true, "createdAt": "2026-11-16"}, {"id": "k_init_10", "type": "key", "chapter": "第9章 指针登顶", "title": "* 号的双重含义：声明时的'身份标牌' vs 运行时的'解引用动作'", "wrong": "int *p; // 以为这里的 * 是运算\n*p = 10; // 野指针未赋值就解引用写入，直接崩溃闪退！", "right": "int a = 100;\nint *p = &a; // 这里的 * 只是表示 p 是个指针类型变量\n*p = 200;    // 这里的 *p 是解引用：顺着地址修改 a 里面的值为 200", "note": "声明里的 * 代表身份（指针），执行语句里的 * 代表动作（顺藤摸瓜找内存）。", "mastered": true, "createdAt": "2026-11-20"}, {"id": "k_init_11", "type": "key", "chapter": "第4章 存储类别", "title": "静态局部变量 static 的持久生命周期与跨调用累加", "wrong": "void tick() {\n    int count = 0; // 每次进入函数都重新分配并置 0\n    count++;\n}", "right": "void tick() {\n    static int count = 0; // 静态存储区，仅在初次进入时初始化一次\n    count++;\n}", "note": "static 局部变量离开作用域时不销毁，值在下次调用该函数时继续保持，常用于驱动计数器与滤波器状态缓存。", "mastered": true, "createdAt": "2026-11-19"}, {"id": "k_init_12", "type": "key", "chapter": "信号与系统", "title": "LTI 系统连续与离散时域卷积物理图景", "wrong": "死记硬背卷积公式，不知道积分或者求和到底在算什么物理过程。", "right": "卷积四步口诀：\n1. 反转：h(-tau)\n2. 平移：h(t - tau)\n3. 相乘：x(tau) * h(t - tau)\n4. 积分/求和：计算所有重叠部分的加权总面积", "note": "卷积是线性时不变系统的灵魂。任何输入信号都可以看作无限多个冲激脉冲的连续组合，系统输出即为冲激响应的加权叠加！", "mastered": true, "createdAt": "2026-11-22"}];
+    const DEFAULT_KNOWLEDGE = [{"id": "k_init_1", "type": "pitfall", "chapter": "第3章 判断分支", "title": "if(a = 5) 误将赋值运算符 '=' 当作比较 '=='", "wrong": "int a = 0;\nif (a = 5) { // 永远为真！因为 (a = 5) 表达式的值是 5\n    printf(\"等于5\");\n}", "right": "int a = 0;\nif (a == 5) { // 必须使用双等号 == 比较\n    printf(\"等于5\");\n}\n// 高手防呆写法：if (5 == a)，误写为 5 = a 会直接编译报错！", "note": "单等号是赋值，双等号是逻辑相等比较。C 语言非零即为真，a=5 导致条件永远成立。", "mastered": true, "createdAt": "2026-11-13"}, {"id": "k_init_2", "type": "pitfall", "chapter": "第2章 变量与计算", "title": "scanf 漏加取地址符 '&' 导致程序崩溃闪退", "wrong": "int num;\nscanf(\"%d\", num); // 危险！未加 &，传的是随机值当地址，触发野指针写入！", "right": "int num;\nscanf(\"%d\", &num); // 必须传 &num 变量的内存地址", "note": "scanf 是让函数去修改你变量的值，必须告知函数变量的具体内存门牌号（&num）。", "mastered": true, "createdAt": "2026-11-11"}, {"id": "k_init_3", "type": "pitfall", "chapter": "第4章 循环与控制", "title": "scanf(\" %c\", &op) 漏写前导空格导致读取残留换行符", "wrong": "scanf(\"%d\", &num);\nscanf(\"%c\", &op); // 瞬间跳过！因为读到了上一步回车留下的 '\\n'", "right": "scanf(\"%d\", &num);\nscanf(\" %c\", &op); // %c 前必须加一个空格，用于吃掉所有空白字符和换行！", "note": "%c 不会自动跳过前导空白符。在做计算器 P6 题时踩过此深坑，终身难忘！", "mastered": true, "createdAt": "2026-11-14"}, {"id": "k_init_4", "type": "pitfall", "chapter": "第1章 基础与运算", "title": "9/5 整数除法截断丢失精度陷阱", "wrong": "float c = (f - 32) * 5 / 9; // 5/9 整数相除直接截断为 0！计算结果永远为 0", "right": "float c = (f - 32.0f) * 5.0f / 9.0f; // 必须至少有一个操作数带小数点浮点化", "note": "整数除法不进行四舍五入直接舍弃小数。写常数运算时牢记 9.0 / 5.0。", "mastered": true, "createdAt": "2026-11-12"}, {"id": "k_init_5", "type": "pitfall", "chapter": "第4章 函数与数组", "title": "数组作为函数形参退化为指针丢失长度信息", "wrong": "void printArr(int a[]) {\n    int n = sizeof(a) / sizeof(a[0]); // 致命错误！此时 sizeof(a) 是指针大小(4或8字节)！\n}", "right": "void printArr(int a[], int len) {\n    for (int i = 0; i < len; i++) { ... }\n} // 必须通过第二个形参显式传递数组长度！", "note": "一维数组作为形参时在编译期完全退化为指针常量，函数内部无法感知数组真实元素个数。", "mastered": true, "createdAt": "2026-11-20"}, {"id": "k_init_6", "type": "pitfall", "chapter": "第8章 数组", "title": "数组下标越界访问：访问了 a[长度]", "wrong": "int a[10];\nfor (int i = 0; i <= 10; i++) { // 错误！i=10 时越界！\n    a[i] = 0;\n}", "right": "int a[10];\nfor (int i = 0; i < 10; i++) { // 正确：有效下标严格为 0 到 9\n    a[i] = 0;\n}", "note": "C 语言中定义大小为 N 的数组，有效下标区间严格为 0 到 N-1。访问 a[N] 会踩踏相邻栈内存。", "mastered": true, "createdAt": "2026-11-15"}, {"id": "k_init_7", "type": "pitfall", "chapter": "第3章 防御式编程", "title": "简易计算器除法忘做除数判零导致 CPU 异常崩溃", "wrong": "case '/':\n    res = a / b;\n    break;", "right": "case '/':\n    if (b == 0) {\n        printf(\"错误：除数不能为0！\\n\");\n        return -1;\n    }\n    res = (double)a / b;\n    break;", "note": "嵌入式工业代码第一铁律：做除法或求模之前，第一句必须校验分母非零。", "mastered": true, "createdAt": "2026-11-14"}, {"id": "k_init_8", "type": "pitfall", "chapter": "第4章 循环统计", "title": "成绩统计极值初值盲目赋 0 导致负数/特定边界失效", "wrong": "int max = 0; // 若成绩存在负数或全部小于0，max 永远无法更新！\nfor(int i=0; i<5; i++) if(scores[i] > max) max = scores[i];", "right": "int max = scores[0]; // 必须使用数组第一个有效元素初始化极值\nint min = scores[0];\nfor(int i=1; i<5; i++) { ... }", "note": "极值统计算法标准范式：首元素赋初值，循环从下标 1 开始比较。", "mastered": true, "createdAt": "2026-11-15"}, {"id": "k_init_9", "type": "key", "chapter": "嵌入式底层核心", "title": "STM32 寄存器位操作三件套（置位、清位、取位）", "wrong": "GPIOA->ODR = 0x0020; // 错误！直接赋值会强行覆盖破坏其它引脚的输出电平！", "right": "GPIOA->ODR |= (1 << 5);    // 置位：点亮 PA5\nGPIOA->ODR &= ~(1 << 5);   // 清位：熄灭 PA5\nif (GPIOA->IDR & (1 << 3)) // 取位：读取 PA3 输入状态", "note": "位运算是单片机底层驱动开发的基本功，|= 用于置 1，&=~ 用于清 0，& 用于判断位状态。", "mastered": true, "createdAt": "2026-11-16"}, {"id": "k_init_10", "type": "key", "chapter": "第9章 指针登顶", "title": "* 号的双重含义：声明时的'身份标牌' vs 运行时的'解引用动作'", "wrong": "int *p; // 以为这里的 * 是运算\n*p = 10; // 野指针未赋值就解引用写入，直接崩溃闪退！", "right": "int a = 100;\nint *p = &a; // 这里的 * 只是表示 p 是个指针类型变量\n*p = 200;    // 这里的 *p 是解引用：顺着地址修改 a 里面的值为 200", "note": "声明里的 * 代表身份（指针），执行语句里的 * 代表动作（顺藤摸瓜找内存）。", "mastered": true, "createdAt": "2026-11-20"}, {"id": "k_init_11", "type": "key", "chapter": "第4章 存储类别", "title": "静态局部变量 static 的持久生命周期与跨调用累加", "wrong": "void tick() {\n    int count = 0; // 每次进入函数都重新分配并置 0\n    count++;\n}", "right": "void tick() {\n    static int count = 0; // 静态存储区，仅在初次进入时初始化一次\n    count++;\n}", "note": "static 局部变量离开作用域时不销毁，值在下次调用该函数时继续保持，常用于驱动计数器与滤波器状态缓存。", "mastered": true, "createdAt": "2026-11-19"}, {"id": "k_init_12", "type": "key", "chapter": "信号与系统", "title": "LTI 系统连续与离散时域卷积物理图景", "wrong": "死记硬背卷积公式，不知道积分或者求和到底在算什么物理过程。", "right": "卷积四步口诀：\n1. 反转：h(-tau)\n2. 平移：h(t - tau)\n3. 相乘：x(tau) * h(t - tau)\n4. 积分/求和：计算所有重叠部分的加权总面积", "note": "卷积是线性时不变系统的灵魂。任何输入信号都可以看作无限多个冲激脉冲的连续组合，系统输出即为冲激响应的加权叠加！", "mastered": true, "createdAt": "2026-11-22"}, {"id": "k_init_13", "type": "pitfall", "chapter": "STM32H743 硬件原理图", "title": "反客 FK743M2-IIT6 核心板型号、LED引脚与 QSPI Flash 复用避坑", "wrong": "按通用教程建 STM32H743VIT6 工程、点 PC13 灯、将 I2C1 默认配在 PB6/PB7 或将 DAP 3.3V 与 Type-C 双重供电！", "right": "1. 芯片必须选 STM32H743IIT6 (176脚)，主晶振 25MHz\n2. 板载蓝灯在 PH7，且低电平 (GPIO_PIN_RESET) 点亮\n3. PB6/PD12/PD13 已被板载 W25Q64 占用，I2C1 改用 PB8(SCL)/PB9(SDA)\n4. 用 Type-C 供电时，CMSIS-DAP 只接 GND/CLK/DIO，不接 3.3V", "note": "开发任何新板子前第一件事必须是精读实物原理图，查清晶振频率、LED极性与板载外设占用引脚！", "mastered": true, "createdAt": "2026-12-11"}, {"id": "k_init_14", "type": "pitfall", "chapter": "Keil MDK 与串口调试", "title": "新版 Keil 缺少 AC5 报错 & printf 漏勾 Use MicroLIB 卡死半主机模式", "wrong": "直接编译报错 missing Compiler Version 5；或写了 fputc 重定向后不勾 Use MicroLIB，程序运行到 printf 直接卡死无输出！", "right": "1. Options -> Target -> ARM Compiler 改选 Compiler Version 6 (ARMCLANG)\n2. 必须勾选 Target 右侧的 Use MicroLIB 关闭半主机模式\n3. CubeMX 开启 USART1 后检查是否误分配到 PB14/15，手动改回 PA9(TX)/PA10(RX)", "note": "下载后提示 RDDI-DAP Error 出现在 Application running 之后属正常复位断连提示；降 SWD Max Clock 至 2~5MHz 可消除。", "mastered": true, "createdAt": "2026-12-11"}, {"id": "k_init_15", "type": "pitfall", "chapter": "I2C 通信协议原理", "title": "I2C 必须配复用开漏输出 (AF_OD) + 上拉电阻，且 7 位地址须左移 1 位", "wrong": "GPIO_InitStruct.Mode = GPIO_MODE_AF_PP; // 推挽输出遇多设备会 3.3V 直连 0V 烧毁！\nHAL_I2C_Master_Transmit(&hi2c1, 0x44, ...); // 传 7 位原地址导致读成 0x22 寻址失败！", "right": "GPIO_InitStruct.Mode = GPIO_MODE_AF_OD; // 开漏输出配合上拉电阻实现“线与逻辑”\n#define SHT30_ADDR (0x44 << 1) // 左移 1 位留出第 0 位作为读(1)/写(0)方向位", "note": "I2C 黄金规则：SCL 低电平时改 SDA，SCL 高电平时 SDA 保持稳定供采样；唯独 Start(1->0) 与 Stop(0->1) 在 SCL 高电平时跳变！", "mastered": true, "createdAt": "2026-12-13"}, {"id": "k_init_16", "type": "key", "chapter": "STM32 HAL 底层源码", "title": "BSRR 原子操作寄存器与 HAL_Delay 无符号减法防 49.7 天溢出回绕", "wrong": "while (HAL_GetTick() < tickstart + wait) // 开机满 49.7 天 uwTick 溢出清零瞬间逻辑崩塌卡死！", "right": "GPIOx->BSRR = ((odr & GPIO_Pin) << 16) | (~odr & GPIO_Pin); // 低16位置1高16位清0\nwhile ((HAL_GetTick() - tickstart) < wait) {} // 无符号减法模运算环回，永不溢出！", "note": "Cortex-M7 每 1ms 由 SysTick 硬件压栈进入 SysTick_Handler() 累加 uwTick；无符号差值计算是工业级长期运行零死机铁律。", "mastered": true, "createdAt": "2026-12-12"}, {"id": "k_init_17", "type": "key", "chapter": "传感器驱动与 VOFA+", "title": "SHT30 温湿度 16 位字节拼接公式与 VOFA+ FireWater 实时双曲线协议", "wrong": "用 VOFA+ 波形图时横轴拉跨 -49999 点却不清空缓冲区、未点击 Auto 点数对齐，导致曲线挤成一团看不见变化。", "right": "uint16_t rawT = ((uint16_t)buf[0] << 8) | buf[1];\nfloat temp = -45.0f + 175.0f * (float)rawT / 65535.0f;\nprintf(\"SHT30:%.2f,%.2f\\r\\n\", temp, humi); // 兼顾 RawData 文字与 FireWater 双通道绘图！", "note": "SHT30 每次读回 6 字节（T高、T低、T_CRC、H高、H低、H_CRC），量程 -45~+130℃ 均匀映射到 0~65535。", "mastered": true, "createdAt": "2026-12-12"}];
 
-    const DEFAULT_STUDY_LOGS = [{"id": "log_init_1", "date": "2026-11-10", "hours": 2.0, "chapter": "第1周 环境与编译", "notes": "搭环境与编译 hello.c，手写命令行 gcc 编译验证通过。解决 VS 与 GCC 差异，开启嵌入式第一天打卡。", "tags": ["环境搭建", "gcc", "编译"]}, {"id": "log_init_2", "date": "2026-11-11", "hours": 2.5, "chapter": "第1周 数据类型与位宽", "notes": "基本数据类型与位宽练习，手写完成 P1 个人信息对齐卡片与 P2 数据类型字节数探测器，理解 sizeof 运算符。", "tags": ["数据类型", "sizeof", "位宽"]}, {"id": "log_init_3", "date": "2026-11-12", "hours": 2.0, "chapter": "第2周 运算与格式化", "notes": "9/5 整数除法截断与 printf 宽度精度控制。手写完成 P3 圆几何计算与 P4 温度换算表，踩坑 5/9 截断并解决。", "tags": ["除法截断", "printf", "算术运算"]}, {"id": "log_init_4", "date": "2026-11-13", "hours": 2.0, "chapter": "第2周 条件分支与规范", "notes": "控制流深化，完成 P5 三数最大值三目运算符与 if-else 辨析。规范变量声明位置，适应 Keil C51/C99 差异。", "tags": ["三目运算", "分支判断", "Keil规范"]}, {"id": "log_init_5", "date": "2026-11-14", "hours": 2.5, "chapter": "第3周 分支实战与防御式编程", "notes": "手写完成 P6 简易计算器，彻底解决 switch 字符残留与 scanf 误多读一次换行符的陷阱，增加除数判零防御。", "tags": ["switch", "scanf空格", "防御式编程"]}, {"id": "log_init_6", "date": "2026-11-15", "hours": 3.0, "chapter": "第3周 循环统计与边界控制", "notes": "高光时刻：P7 成绩统计一次性全对！循环边界与 max/min 初值完美避坑，首元素赋值法成为标准模板。", "tags": ["循环控制", "极值统计", "边界检查"]}, {"id": "log_init_7", "date": "2026-11-16", "hours": 2.0, "chapter": "第4周 位操作与底层铁律", "notes": "手写完成 P8 位操作四大铁律，解决 else 里 return 0 阻断后续代码问题。彻底掌握寄存器置位与清位三件套。", "tags": ["位操作", "|=与&=~", "逻辑控制"]}, {"id": "log_init_8", "date": "2026-11-17", "hours": 2.0, "chapter": "第4周 寄存器调试实战", "notes": "加练 8 位寄存器调试台，实现 0x%02X 格式化打印与温度定点化存储，为后续单片机外设寄存器配置打下底子。", "tags": ["寄存器模拟", "定点化", "十六进制"]}, {"id": "log_init_9", "date": "2026-11-18", "hours": 2.0, "chapter": "第4周 编译器严苛优化", "notes": "全面消除 VS 与 GCC 编译器警告 C4189、C4244、C4702，达到 -Wall -Wextra 零警告标准，严谨对待每个编译细节。", "tags": ["编译器警告", "零警告", "Wall-Wextra"]}, {"id": "log_init_10", "date": "2026-11-19", "hours": 2.5, "chapter": "第4周 函数机制与内存区", "notes": "值传递机制与 static 局部变量验证，亲眼验证函数形参副本与静态数据区生命周期，理解栈帧压栈与出栈。", "tags": ["值传递", "static变量", "内存布局"]}, {"id": "log_init_11", "date": "2026-11-20", "hours": 2.5, "chapter": "第4周 数组与指针初步", "notes": "Modbus RTU 串口帧模拟与指针地址退化，实测验证 sizeof(frame) 与 sizeof(buf) 的差异，掌握数组传参必须带长度。", "tags": ["数组退化", "Modbus帧", "sizeof指针"]}, {"id": "log_init_12", "date": "2026-11-21", "hours": 2.0, "chapter": "工业项目架构思考", "notes": "STM32H747 双核项目定位思考，ESP32 点灯练习，45秒自我介绍念诵两遍，梳理简历四大核心参数。", "tags": ["H747架构", "双核系统", "模拟面试"]}, {"id": "log_init_13", "date": "2026-11-22", "hours": 2.0, "chapter": "信号与系统时域复习", "notes": "信号与系统时域连续与离散卷积全面复习，推导冲激响应物理意义，结合 C 语言流程控制巩固嵌入式算法基础。", "tags": ["信号与系统", "时域卷积", "冲激响应"]}, {"id": "log_init_14", "date": "2026-11-23", "hours": 2.0, "chapter": "C循环手写强化", "notes": "do...while 循环累加（1~100求和）手写实测，归档至 week01/FileName.c，纸笔推演循环终止条件。", "tags": ["do-while", "手敲代码", "代码归档"]}, {"id": "log_init_15", "date": "2026-11-24", "hours": 3.0, "chapter": "双课程融合与公网发布", "notes": "启动中南大学《信号处理与系统》全课程学习，搭建并发布双课程互动通关手帐至 GitHub Pages 公网网站。", "tags": ["GitHubPages", "公网部署", "双课程"]}];
+    const DEFAULT_STUDY_LOGS = [{"id": "log_init_1", "date": "2026-11-10", "hours": 2.0, "chapter": "第1周 环境与编译", "notes": "搭环境与编译 hello.c，手写命令行 gcc 编译验证通过。解决 VS 与 GCC 差异，开启嵌入式第一天打卡。", "tags": ["环境搭建", "gcc", "编译"]}, {"id": "log_init_2", "date": "2026-11-11", "hours": 2.5, "chapter": "第1周 数据类型与位宽", "notes": "基本数据类型与位宽练习，手写完成 P1 个人信息对齐卡片与 P2 数据类型字节数探测器，理解 sizeof 运算符。", "tags": ["数据类型", "sizeof", "位宽"]}, {"id": "log_init_3", "date": "2026-11-12", "hours": 2.0, "chapter": "第2周 运算与格式化", "notes": "9/5 整数除法截断与 printf 宽度精度控制。手写完成 P3 圆几何计算与 P4 温度换算表，踩坑 5/9 截断并解决。", "tags": ["除法截断", "printf", "算术运算"]}, {"id": "log_init_4", "date": "2026-11-13", "hours": 2.0, "chapter": "第2周 条件分支与规范", "notes": "控制流深化，完成 P5 三数最大值三目运算符与 if-else 辨析。规范变量声明位置，适应 Keil C51/C99 差异。", "tags": ["三目运算", "分支判断", "Keil规范"]}, {"id": "log_init_5", "date": "2026-11-14", "hours": 2.5, "chapter": "第3周 分支实战与防御式编程", "notes": "手写完成 P6 简易计算器，彻底解决 switch 字符残留与 scanf 误多读一次换行符的陷阱，增加除数判零防御。", "tags": ["switch", "scanf空格", "防御式编程"]}, {"id": "log_init_6", "date": "2026-11-15", "hours": 3.0, "chapter": "第3周 循环统计与边界控制", "notes": "高光时刻：P7 成绩统计一次性全对！循环边界与 max/min 初值完美避坑，首元素赋值法成为标准模板。", "tags": ["循环控制", "极值统计", "边界检查"]}, {"id": "log_init_7", "date": "2026-11-16", "hours": 2.0, "chapter": "第4周 位操作与底层铁律", "notes": "手写完成 P8 位操作四大铁律，解决 else 里 return 0 阻断后续代码问题。彻底掌握寄存器置位与清位三件套。", "tags": ["位操作", "|=与&=~", "逻辑控制"]}, {"id": "log_init_8", "date": "2026-11-17", "hours": 2.0, "chapter": "第4周 寄存器调试实战", "notes": "加练 8 位寄存器调试台，实现 0x%02X 格式化打印与温度定点化存储，为后续单片机外设寄存器配置打下底子。", "tags": ["寄存器模拟", "定点化", "十六进制"]}, {"id": "log_init_9", "date": "2026-11-18", "hours": 2.0, "chapter": "第4周 编译器严苛优化", "notes": "全面消除 VS 与 GCC 编译器警告 C4189、C4244、C4702，达到 -Wall -Wextra 零警告标准，严谨对待每个编译细节。", "tags": ["编译器警告", "零警告", "Wall-Wextra"]}, {"id": "log_init_10", "date": "2026-11-19", "hours": 2.5, "chapter": "第4周 函数机制与内存区", "notes": "值传递机制与 static 局部变量验证，亲眼验证函数形参副本与静态数据区生命周期，理解栈帧压栈与出栈。", "tags": ["值传递", "static变量", "内存布局"]}, {"id": "log_init_11", "date": "2026-11-20", "hours": 2.5, "chapter": "第4周 数组与指针初步", "notes": "Modbus RTU 串口帧模拟与指针地址退化，实测验证 sizeof(frame) 与 sizeof(buf) 的差异，掌握数组传参必须带长度。", "tags": ["数组退化", "Modbus帧", "sizeof指针"]}, {"id": "log_init_12", "date": "2026-11-21", "hours": 2.0, "chapter": "工业项目架构思考", "notes": "STM32H747 双核项目定位思考，ESP32 点灯练习，45秒自我介绍念诵两遍，梳理简历四大核心参数。", "tags": ["H747架构", "双核系统", "模拟面试"]}, {"id": "log_init_13", "date": "2026-11-22", "hours": 2.0, "chapter": "信号与系统时域复习", "notes": "信号与系统时域连续与离散卷积全面复习，推导冲激响应物理意义，结合 C 语言流程控制巩固嵌入式算法基础。", "tags": ["信号与系统", "时域卷积", "冲激响应"]}, {"id": "log_init_14", "date": "2026-11-23", "hours": 2.0, "chapter": "C循环手写强化", "notes": "do...while 循环累加（1~100求和）手写实测，归档至 week01/FileName.c，纸笔推演循环终止条件。", "tags": ["do-while", "手敲代码", "代码归档"]}, {"id": "log_init_15", "date": "2026-11-24", "hours": 3.0, "chapter": "双课程融合与公网发布", "notes": "启动中南大学《信号处理与系统》全课程学习，搭建并发布双课程互动通关手帐至 GitHub Pages 公网网站。", "tags": ["GitHubPages", "公网部署", "双课程"]}, {"id": "log_init_16", "date": "2026-12-11", "hours": 3.0, "chapter": "H743 硬件开箱与 Stage 1 通关", "notes": "反客 FK743M2-IIT6 硬件到位，精读原理图锁定 PH7 蓝灯与 PA9/10 串口并避开 QSPI 引脚冲突；搞定 CubeMX 400MHz 时钟树与 Keil V6/MicroLIB 配置，成功烧录并跑通 VOFA+ 串口心跳打印！", "tags": ["STM32H743", "CubeMX", "CMSIS-DAP"]}, {"id": "log_init_17", "date": "2026-12-12", "hours": 4.0, "chapter": "底层源码精读与 Stage 2 SHT30 通关", "notes": "深挖 BSRR 寄存器、SysTick 压栈、HAL_Delay 无符号回绕防溢出及 USART 16倍过采样原理；完成江协科技 50 集全套详细笔记及 WPS 导航版；接入 SHT30（PB8/PB9 I2C1），在 VOFA+ FireWater 成功画出实时温湿度曲线（29.01°C / 55.13%）！", "tags": ["SHT30", "I2C1", "VOFA+波形"]}, {"id": "log_init_18", "date": "2026-12-13", "hours": 2.0, "chapter": "I2C 总线底层协议彻底吃透", "notes": "系统吃透 I2C 物理层开漏输出+上拉电阻线与逻辑、SCL/SDA 红绿灯有效性与 Start/Stop 暗号、7位寻址左移及 NACK 收尾、时钟延展与多主机无损仲裁，串联对比 UART/I2C/SPI 三大总线差异。", "tags": ["I2C原理", "线与逻辑", "总线对比"]}];
 
-    const DEFAULT_MEMOS = [{"id": "memo_init_1", "content": "🛡️【反 AI 依赖铁律】\n坚持憋满 15 分钟再问！三遍手敲法，调试器单步跟踪替代 AI 直接看答案，代码朗读 20 行逐行讲清内存发生了什么，纸笔推演不可偷懒！", "color": "green", "createdAt": "2026-11-10 核心准则"}, {"id": "memo_init_2", "content": "📋【每日打卡固定流程】\n1. 信号与系统重修（最高优先）\n2. C 语言手敲 20 分钟（三遍手敲法）\n3. 朗读代码讲内存，纸笔推演一次\n4. 模拟面试走一轮，背诵 45 秒自我介绍", "color": "blue", "createdAt": "2026-11-15 学习节奏"}, {"id": "memo_init_3", "content": "💡【STM32H747 工业机柜监护双核分工】\n- Cortex-M7 (480MHz)：专职运行高精度传感器采集、DSP 滤波算法与 RS485/Modbus 工业总线通信\n- Cortex-M4 (240MHz)：专职运行环境阈值告警逻辑、OLED 本地交互与继电器保护控制\n- 核间通信：通过 OpenAMP 共享 SRAM 区域互通数据，安全解耦！", "color": "yellow", "createdAt": "2026-11-21 项目架构"}, {"id": "memo_init_4", "content": "⚠️【数组名与指针辨析关键】\n- 数组名在常规表达式中退化为指向第 0 个元素的指针常量（如 a 相当于 &a[0]）\n- 但在遇到 sizeof(a) 和取地址 &a 时坚决不退化！&a 的类型是 int (*)[10]，对其加 1 会跨越整个数组内存！", "color": "pink", "createdAt": "2026-11-20 踩坑总结"}];
+    const DEFAULT_MEMOS = [{"id": "memo_init_1", "content": "🛡️【反 AI 依赖铁律】\n坚持憋满 15 分钟再问！三遍手敲法，调试器单步跟踪替代 AI 直接看答案，代码朗读 20 行逐行讲清内存发生了什么，纸笔推演不可偷懒！", "color": "green", "createdAt": "2026-11-10 核心准则"}, {"id": "memo_init_2", "content": "📋【每日打卡固定流程】\n1. 信号与系统重修（最高优先）\n2. C 语言手敲 20 分钟（三遍手敲法）\n3. 朗读代码讲内存，纸笔推演一次\n4. 模拟面试走一轮，背诵 45 秒自我介绍", "color": "blue", "createdAt": "2026-11-15 学习节奏"}, {"id": "memo_init_3", "content": "💡【STM32H743 机柜监护系统 7 阶段路线】\n1. Stage 1：PH7 蓝灯 + USART1 串口心跳 ✅\n2. Stage 2：SHT30 温湿度 (PB8/9 I2C1) + VOFA+ ✅\n3. Stage 3：5V 蜂鸣器 + 继电器高温告警 (PE3/4)\n4. Stage 4：RS485 × 2 跑通 Modbus RTU\n5. Stage 5~7：ILI9341 屏幕 + W5500 以太网 + FreeRTOS", "color": "yellow", "createdAt": "2026-12-11 实战路线"}, {"id": "memo_init_4", "content": "⚠️【数组名与指针辨析关键】\n- 数组名在常规表达式中退化为指向第 0 个元素的指针常量（如 a 相当于 &a[0]）\n- 但在遇到 sizeof(a) 和取地址 &a 时坚决不退化！&a 的类型是 int (*)[10]，对其加 1 会跨越整个数组内存！", "color": "pink", "createdAt": "2026-11-20 踩坑总结"}, {"id": "memo_init_5", "content": "🔌【反客 FK743M2-IIT6 专属无冲突引脚表】\n• 用户蓝灯：PH7（低电平亮） | 串口1：PA9(TX)/PA10(RX)\n• SHT30 (I2C1)：PB8(SCL) / PB9(SDA)（避开 Flash 占用的 PB6）\n• 蜂鸣器/继电器：PE3 / PE4（避开被占的 PD12/13）\n• RS485 (USART2)：PD5(TX) / PD6(RX)\n• ILI9341 (SPI1)：PA5/6/7 + PC0~3 | W5500 (SPI2)：PB12~15 + PD3/4", "color": "blue", "createdAt": "2026-12-11 硬件接线"}, {"id": "memo_init_6", "content": "📊【UART / I2C / SPI 一句话辨析】\n• UART（2线异步全双工）：无时钟线靠波特率，16倍过采样三取二抗干扰，RS485 靠差分抗工业干扰。\n• I2C（2线同步半双工）：开漏+上拉线与防短路，7位地址<<1寻址，靠 SCL=1 时 SDA 跳变识别 Start/Stop。\n• SPI（4线同步全双工）：CS 低电平片选，环形移位发1位换回1位，速率最高适合屏幕与网卡。", "color": "green", "createdAt": "2026-12-13 总线精髓"}];
 
-    const DEFAULT_CHECKED_IDS = ["0_1", "0_2", "0_3", "1_1", "1_2", "2_1", "2_2", "3_1", "3_2", "3_3", "sig_c0_1", "sig_c0_2", "sig_c1_1", "sig_c1_2", "sig_c2_1", "sig_c2_2", "real_p1", "real_p2", "real_p3", "real_p4", "real_p5", "real_p6", "real_p7", "real_p8", "real_extra1", "real_extra2"];
+    const DEFAULT_CHECKED_IDS = ["0_1", "0_2", "0_3", "1_1", "1_2", "2_1", "2_2", "3_1", "3_2", "3_3", "sig_c0_1", "sig_c0_2", "sig_c1_1", "sig_c1_2", "sig_c2_1", "sig_c2_2", "real_p1", "real_p2", "real_p3", "real_p4", "real_p5", "real_p6", "real_p7", "real_p8", "real_extra1", "real_extra2", "fut_5"];
 
     let state = {
       checkedIds: [],
@@ -2206,19 +2300,31 @@ int main() {
         console.warn("Storage load error", e);
       }
 
-      // 🌟 核心同步：若本地无数据或对应项为空，自动载入作者姜俊哲的真实打卡与笔记数据
-      if (!state.knowledge || state.knowledge.length === 0) {
-        state.knowledge = JSON.parse(JSON.stringify(DEFAULT_KNOWLEDGE));
-      }
-      if (!state.logs || state.logs.length === 0) {
-        state.logs = JSON.parse(JSON.stringify(DEFAULT_STUDY_LOGS));
-      }
-      if (!state.memos || state.memos.length === 0) {
-        state.memos = JSON.parse(JSON.stringify(DEFAULT_MEMOS));
-      }
-      if (!state.checkedIds || state.checkedIds.length === 0) {
-        state.checkedIds = JSON.parse(JSON.stringify(DEFAULT_CHECKED_IDS));
-      }
+      // 🌟 核心增量同步引擎：无论是新访客还是老浏览器缓存，自动无损合入最新沉淀的条目
+      if (!Array.isArray(state.knowledge)) state.knowledge = [];
+      DEFAULT_KNOWLEDGE.forEach(item => {
+        if (!state.knowledge.some(x => x && x.id === item.id)) {
+          state.knowledge.push(JSON.parse(JSON.stringify(item)));
+        }
+      });
+      if (!Array.isArray(state.logs)) state.logs = [];
+      DEFAULT_STUDY_LOGS.forEach(item => {
+        if (!state.logs.some(x => x && x.id === item.id)) {
+          state.logs.push(JSON.parse(JSON.stringify(item)));
+        }
+      });
+      if (!Array.isArray(state.memos)) state.memos = [];
+      DEFAULT_MEMOS.forEach(item => {
+        if (!state.memos.some(x => x && x.id === item.id)) {
+          state.memos.push(JSON.parse(JSON.stringify(item)));
+        }
+      });
+      if (!Array.isArray(state.checkedIds)) state.checkedIds = [];
+      DEFAULT_CHECKED_IDS.forEach(id => {
+        if (!state.checkedIds.includes(id)) {
+          state.checkedIds.push(id);
+        }
+      });
 
       // 【双保险同步】：扫描所有单独打卡键 wk_chk_* 与 sig_chk_*，补齐到 checkedIds
       try {
@@ -3015,22 +3121,147 @@ int main() {
     ];
 
     const PRESET_DAYS_DATA = {
-      "2026-11-10": {"done": ["t1", "t2", "t3", "t4"], "note": "搭环境与编译 hello.c，手写编译验证通过，开启第一天打卡。"},
-      "2026-11-11": {"done": ["t2", "t3", "t4", "t5"], "note": "数据类型与位宽练习，完成 P1 个人信息卡片与 P2 类型字节数探测器。"},
-      "2026-11-12": {"done": ["t1", "t2", "t3"], "note": "9/5 整数除法截断与 printf 控制，完成 P3 圆几何计算与 P4 温度换算表。"},
-      "2026-11-13": {"done": ["t2", "t4"], "note": "控制流深化，完成 P5 三数最大值三目与 if 辨析，Keil 声明规范。"},
-      "2026-11-14": {"done": ["t2", "t3"], "note": "完成 P6 简易计算器，彻底解决 switch 字符残留与 scanf 误多读一次陷阱。"},
-      "2026-11-15": {"done": ["t2", "t4"], "note": "高光时刻：P7 成绩统计一次性全对！循环边界与 max 初值完美避坑。"},
-      "2026-11-16": {"done": ["t1", "t2"], "note": "完成 P8 位操作四大铁律，解决 else 里 return 0 阻断后续代码问题。"},
-      "2026-11-17": {"done": ["t2", "t3", "t4"], "note": "加练 8 位寄存器调试台，实现 0x%02X 格式化与温度定点化存储。"},
-      "2026-11-18": {"done": ["t1", "t2"], "note": "消除 VS 编译器警告 C4189、C4244、C4702，达到 -Wall -Wextra 零警告。"},
-      "2026-11-19": {"done": ["t2", "t3", "t4"], "note": "值传递与 static 局部变量验证，亲眼验证形参副本与静态区累计。"},
-      "2026-11-20": {"done": ["t1", "t2", "t5"], "note": "Modbus RTU 串口帧模拟与指针地址退化，验证 sizeof(frame) 与 sizeof(buf)。"},
-      "2026-11-21": {"done": ["t1", "t2", "t6"], "note": "H747 双核项目定位思考，ESP32 点灯练习，45秒自我介绍念诵。"},
-      "2026-11-22": {"done": ["t1", "t2", "t4"], "note": "信号与系统时域连续/离散卷积复习，C 语言流程控制巩固。"},
-      "2026-11-23": {"done": ["t1", "t2", "t3"], "note": "do...while 循环累加（1~100求和）手写实测，归档至 week01/FileName.c。"},
-      "2026-11-24": {"done": ["t1", "t2"], "note": "启动信号处理与系统全课程，搭建公网学习打卡与手帐系统。"}
-    };
+      "2026-11-10": {
+            "done": [
+                  "t1",
+                  "t2",
+                  "t3",
+                  "t4"
+            ],
+            "note": "搭环境与编译 hello.c，手写编译验证通过，开启第一天打卡。"
+      },
+      "2026-11-11": {
+            "done": [
+                  "t2",
+                  "t3",
+                  "t4",
+                  "t5"
+            ],
+            "note": "数据类型与位宽练习，完成 P1 个人信息卡片与 P2 类型字节数探测器。"
+      },
+      "2026-11-12": {
+            "done": [
+                  "t1",
+                  "t2",
+                  "t3"
+            ],
+            "note": "9/5 整数除法截断与 printf 控制，完成 P3 圆几何计算与 P4 温度换算表。"
+      },
+      "2026-11-13": {
+            "done": [
+                  "t2",
+                  "t4"
+            ],
+            "note": "控制流深化，完成 P5 三数最大值三目与 if 辨析，Keil 声明规范。"
+      },
+      "2026-11-14": {
+            "done": [
+                  "t2",
+                  "t3"
+            ],
+            "note": "完成 P6 简易计算器，彻底解决 switch 字符残留与 scanf 误多读一次陷阱。"
+      },
+      "2026-11-15": {
+            "done": [
+                  "t2",
+                  "t4"
+            ],
+            "note": "高光时刻：P7 成绩统计一次性全对！循环边界与 max 初值完美避坑。"
+      },
+      "2026-11-16": {
+            "done": [
+                  "t1",
+                  "t2"
+            ],
+            "note": "完成 P8 位操作四大铁律，解决 else 里 return 0 阻断后续代码问题。"
+      },
+      "2026-11-17": {
+            "done": [
+                  "t2",
+                  "t3",
+                  "t4"
+            ],
+            "note": "加练 8 位寄存器调试台，实现 0x%02X 格式化与温度定点化存储。"
+      },
+      "2026-11-18": {
+            "done": [
+                  "t1",
+                  "t2"
+            ],
+            "note": "消除 VS 编译器警告 C4189、C4244、C4702，达到 -Wall -Wextra 零警告。"
+      },
+      "2026-11-19": {
+            "done": [
+                  "t2",
+                  "t3",
+                  "t4"
+            ],
+            "note": "值传递与 static 局部变量验证，亲眼验证形参副本与静态区累计。"
+      },
+      "2026-11-20": {
+            "done": [
+                  "t1",
+                  "t2",
+                  "t5"
+            ],
+            "note": "Modbus RTU 串口帧模拟与指针地址退化，验证 sizeof(frame) 与 sizeof(buf)。"
+      },
+      "2026-11-21": {
+            "done": [
+                  "t1",
+                  "t2",
+                  "t6"
+            ],
+            "note": "H747 双核项目定位思考，ESP32 点灯练习，45秒自我介绍念诵。"
+      },
+      "2026-11-22": {
+            "done": [
+                  "t1",
+                  "t2",
+                  "t4"
+            ],
+            "note": "信号与系统时域连续/离散卷积复习，C 语言流程控制巩固。"
+      },
+      "2026-11-23": {
+            "done": [
+                  "t1",
+                  "t2",
+                  "t3"
+            ],
+            "note": "do...while 循环累加（1~100求和）手写实测，归档至 week01/FileName.c。"
+      },
+      "2026-11-24": {
+            "done": [
+                  "t1",
+                  "t2"
+            ],
+            "note": "启动信号处理与系统全课程，搭建公网学习打卡与手帐系统。"
+      },
+      "2026-12-11": {
+            "done": [
+                  "t2",
+                  "t3",
+                  "t4"
+            ],
+            "note": "STM32H743IIT6 开箱接线、精读反客原理图避开引脚冲突，CubeMX 400MHz+Keil V6 编译烧录并跑通 PH7 蓝灯与 VOFA+ 串口！"
+      },
+      "2026-12-12": {
+            "done": [
+                  "t2",
+                  "t3",
+                  "t4"
+            ],
+            "note": "精读 BSRR/SysTick/HAL_Delay 底层源码；完成江协科技 50 集全套笔记与 WPS 版；接入 SHT30 跑出 29.01°C/55.13% 实时双通道波形！"
+      },
+      "2026-12-13": {
+            "done": [
+                  "t2",
+                  "t3",
+                  "t4"
+            ],
+            "note": "吃透 I2C 物理层开漏线与防短路、SCL/SDA 时序红绿灯法则、7位寻址左移与时钟延展，完成三大总线深度复盘。"
+      }
+};
 
     function padZero(n){ return n < 10 ? '0'+n : ''+n; }
     function getTodayStr(){
@@ -3055,6 +3286,12 @@ int main() {
         const o = JSON.parse(raw);
         if(!o.days) o.days = {};
         if(!o.tasks) o.tasks = JSON.parse(JSON.stringify(WB_DEFAULT_TASKS));
+        // 增量合并新增的打卡日期（保留用户已有的当日笔记）
+        Object.keys(PRESET_DAYS_DATA).forEach(k => {
+          if(!o.days[k]) {
+            o.days[k] = JSON.parse(JSON.stringify(PRESET_DAYS_DATA[k]));
+          }
+        });
         return o;
       } catch(e) {
         return { tasks: JSON.parse(JSON.stringify(WB_DEFAULT_TASKS)), days: JSON.parse(JSON.stringify(PRESET_DAYS_DATA)) };
@@ -3099,7 +3336,7 @@ int main() {
       const streakEl = document.getElementById('portal_streak');
       if(streakEl) streakEl.textContent = s;
       const badgeStreak = document.getElementById('badge_streak');
-      if(badgeStreak) badgeStreak.textContent = s + '天';
+      if(badgeStreak) badgeStreak.textContent = totalCount + '天';
 
       // 3. 渲染今日任务列表
       const taskListEl = document.getElementById('portal_taskList');
@@ -3154,22 +3391,20 @@ int main() {
       const histEl = document.getElementById('portal_history');
       if(histEl){
         histEl.innerHTML = '';
-        for(let i=0; i<14; i++){
-          const k = shiftDate(todayKey, -i);
+        const allKeys = Object.keys(wbData.days).filter(k => wbData.days[k] && ((wbData.days[k].done && wbData.days[k].done.length > 0) || wbData.days[k].note)).sort().reverse().slice(0, 20);
+        allKeys.forEach(k => {
           const rec = wbData.days[k];
-          if(rec){
-            const div = document.createElement('div');
-            div.className = 'py-2 border-b border-[var(--card-border,#e2e8f0)] last:border-0 text-xs flex flex-col gap-1';
-            div.innerHTML = `
-              <div class="flex items-center justify-between font-bold">
-                <span class="text-blue-600 dark:text-blue-400">📅 ${k}</span>
-                <span class="px-2 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-semibold">${rec.done.length}/${wbData.tasks.length} 完成</span>
-              </div>
-              <div class="text-[11px] text-[var(--muted-foreground,#64748b)] bg-[var(--background,#f8fafc)] p-2 rounded border border-[var(--card-border,#e2e8f0)]">${rec.note || '无复盘记录'}</div>
-            `;
-            histEl.appendChild(div);
-          }
-        }
+          const div = document.createElement('div');
+          div.className = 'py-2 border-b border-[var(--card-border,#e2e8f0)] last:border-0 text-xs flex flex-col gap-1';
+          div.innerHTML = `
+            <div class="flex items-center justify-between font-bold">
+              <span class="text-blue-600 dark:text-blue-400">📅 ${k}</span>
+              <span class="px-2 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-semibold">${(rec.done ? rec.done.length : 0)}/${wbData.tasks.length} 完成</span>
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground,#64748b)] bg-[var(--background,#f8fafc)] p-2 rounded border border-[var(--card-border,#e2e8f0)]">${rec.note || '无复盘记录'}</div>
+          `;
+          histEl.appendChild(div);
+        });
       }
     }
 

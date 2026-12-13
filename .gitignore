@@ -4,3 +4,14 @@
 *.zip
 .DS_Store
 Thumbs.db
+
+# 个人隐私文件（含真实联系方式与本地大型工具临时产物）
+学习资料/*简历*
+03_H743_Cabinet_Monitor/**/Listings/
+03_H743_Cabinet_Monitor/**/Objects/
+03_H743_Cabinet_Monitor/**/*.uvoptx
+03_H743_Cabinet_Monitor/**/*.uvguix.*
+03_H743_Cabinet_Monitor/**/*.axf
+03_H743_Cabinet_Monitor/**/*.hex
+03_H743_Cabinet_Monitor/**/*.o
+03_H743_Cabinet_Monitor/**/*.d
