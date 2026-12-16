@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 周嵌入式软硬件夯实基础实战站 · 姜俊哲</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #0f172a;
+      --card: #131c31;
+      --card-hover: #17233d;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --sub: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+      --green: #22c55e;
+      --yellow: #facc15;
+      --orange: #fb923c;
+      --red: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --sub: #475569;
+      --accent: #0284c7;
+      --accent2: #4f46e5;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+
+    /* 顶部英雄卡片 */
+    .hero {
+      background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(99,102,241,0.14)), var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: 0.4px; }
+    .hero .subtitle { color: var(--sub); font-size: 13.5px; margin-top: 5px; }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border: none; }
+    .btn-green { background: #16a34a; color: #fff; border: none; }
+
+    /* 进度总览条 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    body.light .stat-box { background: #f8fafc; }
+    .stat-label { font-size: 12px; color: var(--sub); display: flex; justify-content: space-between; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .prog-track { height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); border-radius: 99px; transition: width 0.3s ease; }
+
+    /* 筛选栏 */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 18px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: transparent; color: var(--sub); cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-wrap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-input {
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 9px; font-size: 13px; width: 220px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .toggle-lbl { font-size: 12.5px; color: var(--sub); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+    /* 阶段块 */
+    .phase-block { margin-bottom: 24px; }
+    .phase-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px; padding-left: 12px; border-left: 4px solid var(--accent);
+    }
+    .phase-header h2 { font-size: 18px; font-weight: 800; }
+    .phase-meta { font-size: 12.5px; color: var(--sub); }
+
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .weeks-grid { grid-template-columns: 1fr; } }
+
+    .week-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .week-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .week-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 6px; background: rgba(56,189,248,0.16); color: var(--accent); margin-bottom: 4px;
+    }
+    .week-title { font-size: 16px; font-weight: 800; }
+    .week-pct { font-size: 12px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+    .anchor-box {
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.28);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .anchor-box b { color: var(--yellow); }
+    body.light .anchor-box b { color: #4338ca; }
+
+    .sec-mini { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: 0.4px; margin-bottom: 6px; text-transform: uppercase; }
+
+    /* 任务勾选 */
+    .task-list { display: flex; flex-direction: column; gap: 7px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 8px 10px; border-radius: 9px;
+      background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    body.light .task-item { background: #f8fafc; }
+    .task-item:hover { border-color: var(--accent); }
+    .task-item input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+    .task-text { font-size: 13px; flex: 1; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--sub); }
+    .task-badge {
+      font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex-shrink: 0;
+    }
+    .tb-theory { background: rgba(56,189,248,0.16); color: var(--accent); }
+    .tb-lab    { background: rgba(34,197,94,0.16); color: var(--green); }
+    .tb-hw     { background: rgba(251,146,60,0.18); color: var(--orange); }
+
+    /* 精选资源链接 */
+    .res-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .res-card {
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 9px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border);
+      color: var(--text); transition: all 0.15s;
+    }
+    body.light .res-card { background: #f8fafc; }
+    .res-card:hover { border-color: var(--accent); background: var(--card-hover); text-decoration: none; transform: translateY(-1px); }
+    .res-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .res-name { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .res-type { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--border); color: var(--sub); white-space: nowrap; }
+    .res-desc { font-size: 11.5px; color: var(--sub); line-height: 1.4; }
+
+    /* 面试通关自测折叠卡 */
+    details.qa-card {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+    }
+    body.light details.qa-card { background: #f8fafc; }
+    details.qa-card summary {
+      font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.qa-card summary::after { content: "展开答法 ▾"; font-size: 11px; color: var(--accent); flex-shrink: 0; }
+    details.qa-card[open] summary::after { content: "收起 ▴"; }
+    .qa-ans {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 12.5px; color: var(--sub); line-height: 1.65;
+    }
+    .qa-ans b { color: var(--text); }
+
+    /* 本周个人笔记框 */
+    .note-area {
+      width: 100%; min-height: 54px; resize: vertical;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 9px;
+      color: var(--text); padding: 8px 10px; font-size: 12.5px; font-family: inherit;
+    }
+    .note-area:focus { outline: none; border-color: var(--accent); }
+
+    /* 底部开源工具百宝箱 */
+    .toolbox {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-top: 26px; box-shadow: var(--shadow);
+    }
+    .toolbox h2 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部主看板 -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🚀 8 周嵌入式软硬件夯实基础实战学习站</h1>
+          <div class="subtitle">
+            专为 <b>姜俊哲（中南大学测控 · 2027 届）</b> 定制 · 以 STM32H743 工业机柜系统 &amp; ESP32 平衡小车为实操锚点 · 全站精选免费/开源权威资源
+          </div>
+        </div>
+        <div class="nav-btns">
+          <a class="btn btn-primary" href="index.html">📖 返回学习手帐主站</a>
+          <a class="btn" href="https://github.com/jjz-zzj/stm32h743-cabinet-monitor" target="_blank">🔧 H743 开源仓库</a>
+          <button class="btn" onclick="exportProgress()">💾 导出进度</button>
+          <button class="btn" onclick="importProgress()">📥 导入进度</button>
+          <button class="btn" onclick="toggleTheme()" id="themeBtn">☀️ 浅色</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label"><span>总通关进度</span><span id="totalPctText">0%</span></div>
+          <div class="stat-val" id="totalCountText">0 / 32</div>
+          <div class="prog-track"><div class="prog-fill" id="totalBar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span>阶段 1 · C 与 ARM 底层</span><span id="p1Pct">0%</span></div>
+          <div class="stat-val" id="p1Cnt">0 / 8</div>
+          <div class="prog-track"><div class="prog-fill" id="p1Bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span>阶段 2 · 硬件电路与 PCB</span><span id="p2Pct">0%</span></div>
+          <div class="stat-val" id="p2Cnt">0 / 8</div>
+          <div class="prog-track"><div class="prog-fill" id="p2Bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span>阶段 3 · 外设/DMA/CAN</span><span id="p3Pct">0%</span></div>
+          <div class="stat-val" id="p3Cnt">0 / 8</div>
+          <div class="prog-track"><div class="prog-fill" id="p3Bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span>阶段 4 · RTOS 与排错</span><span id="p4Pct">0%</span></div>
+          <div class="stat-val" id="p4Cnt">0 / 8</div>
+          <div class="prog-track"><div class="prog-fill" id="p4Bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 筛选与搜索栏 -->
+    <div class="toolbar">
+      <div class="pills" id="phasePills">
+        <button class="pill active" data-phase="all">全部 4 阶段 (8 周)</button>
+        <button class="pill" data-phase="1">阶段 1 · C 与底层</button>
+        <button class="pill" data-phase="2">阶段 2 · 硬件与 PCB</button>
+        <button class="pill" data-phase="3">阶段 3 · 外设/DMA/CAN</button>
+        <button class="pill" data-phase="4">阶段 4 · RTOS 与排错</button>
+      </div>
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="搜索知识点 / 资源 / 面试题..." />
+        <label class="toggle-lbl"><input type="checkbox" id="onlyUndone" /> 仅看未完成任务</label>
+      </div>
+    </div>
+
+    <!-- 动态渲染的 4 阶段 8 周实战内容 -->
+    <main id="roadmapRoot"></main>
+
+    <!-- 常驻开源工具百宝箱 -->
+    <section class="toolbox">
+      <h2>🧰 嵌入式软硬件全免费 / 开源工具百宝箱（建议全部收藏）</h2>
+      <div class="tool-grid" id="toolboxGrid"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">已自动保存</div>
+
+  <script>
+    const STORAGE_KEY = "jjz_foundation_roadmap_v1";
+
+    const PHASES = [
+      {
+        id: 1,
+        title: "阶段 1（第 1~2 周）：嵌入式 C 语言深水区 & ARM Cortex-M 底层启动",
+        goal: "吃透指针/内存对齐/关键字底层、编译链接全流程与 MCU 上电到 main() 的每一步",
+        weeks: [
+          {
+            id: "w1",
+            tag: "第 1 周 · 软件地基",
+            title: "C 关键字底层、指针回调与大小端/内存对齐",
+            anchor: "对照你刚写的 ota_shared.h（BootMeta_t 64B 32字节对齐、_Static_assert）、Modbus 大端解析与 HAL_UART_RxCpltCallback 回调函数！",
+            tasks: [
+              { id: "w1_t1", kind: "theory", text: "用 Godbolt 亲测加与不加 volatile、-O0 与 -O2 下 ARM 汇编差异，彻底吃透 volatile / static / const" },
+              { id: "w1_t2", kind: "theory", text: "梳理位操作宏（置1/清0/翻转/提取位域）与大小端字节序，对照自己 Modbus-RTU/TCP 代码核验高低字节拼接" },
+              { id: "w1_t3", kind: "lab",    text: "精读 GitHub 经典开源轮子 lwrb（环形缓冲区）与 MultiButton（函数指针状态机），理解回调解耦写法" },
+              { id: "w1_t4", kind: "lab",    text: "在 F 盘手写并单元测试 3 道大厂手撕题：无锁 RingBuffer、字节序反转 uint32、带内存重叠保护的 my_memmove" }
+            ],
+            resources: [
+              { name: "Compiler Explorer (Godbolt)", type: "交互汇编", url: "https://godbolt.org/", desc: "在线看 C 代码编译成 ARM Cortex-M 汇编，秒懂 volatile 与编译器优化" },
+              { name: "MaJerle / lwrb 开源环形缓冲", type: "GitHub 精读", url: "https://github.com/MaJerle/lwrb", desc: "工业级 C 环形缓冲区，学习 DMA/串口异步解耦最佳范本" },
+              { name: "0x1abin / MultiButton", type: "GitHub 精读", url: "https://github.com/0x1abin/MultiButton", desc: "极简面向对象 C 语言状态机与回调函数实战模板" },
+              { name: "野火 STM32H7 HAL 实战指南", type: "中文在线书", url: "https://doc.embedfire.com/mcu/stm32/f767_h743_h750/hal_general/zh/latest/", desc: "专为 H743 编写的免费中文文档，系统查寄存器与外设原理" }
+            ],
+            qas: [
+              {
+                q: "面试高频：volatile 关键字有什么用？哪些场景必须加？",
+                a: "<b>核心作用</b>：告诉编译器该变量的值可能被程序之外的因素（硬件外设、中断服务函数 ISR、其他 RTOS 任务）随时改变，<b>禁止编译器将其缓存在 CPU 寄存器中或优化掉读写</b>。<br><b>必加 3 场景</b>：① 外设寄存器映射指针；② 中断与主循环/任务共享的标志变量（如你项目里的 <code>volatile uint16_t mb_rx_len</code> 和 <code>g_hb_mask</code>）；③ 多任务共享的状态变量。"
+              },
+              {
+                q: "面试高频：为什么你的 BootMeta_t 要做 32 字节对齐？结构体对齐规则是什么？",
+                a: "① ARM 架构默认按成员自身大小自然对齐（防非对齐访问降速或触发 UsageFault）；② <b>STM32H7 内部 Flash 编程粒度是 256-bit（32 字节 FlashWord）</b>，且后续开 D-Cache 时 Cache Line 也是 32 字节，因此 <code>BootMeta_t</code> 严格按 <code>__attribute__((aligned(32)))</code> 与 64 字节设计，保证擦写和 Cache 维护绝不踩坑。"
+              }
+            ]
+          },
+          {
+            id: "w2",
+            tag: "第 2 周 · 启动与链接",
+            title: "编译链接全流程、.map 文件与 Bootloader 向量表重映射",
+            anchor: "直接打开你的 H743_Bootloader (0x08000000) 和 H743_Stage1_Blink.map，把书本概念和真机 Flash 布局一一对上号！",
+            tasks: [
+              { id: "w2_t1", kind: "theory", text: "精读 Memfault《From Zero to main(): Linker Scripts & Bootloader》，画清 .text/.rodata/.data/.bss 的 Flash 与 RAM 搬运图" },
+              { id: "w2_t2", kind: "lab",    text: "逐行读懂自己工程的 startup_stm32h743xx.s：从 0x08000000 取 MSP → Reset_Handler → SystemInit → __main → main()" },
+              { id: "w2_t3", kind: "lab",    text: "打开 H743_Stage1_Blink.map，定位 g_cn_font16 (RO)、mb_regs (RW)、spi_line_buf (ZI) 和 FreeRTOS 堆的实际地址" },
+              { id: "w2_t4", kind: "lab",    text: "能白纸默写并口述自己双 Bank A/B 分区图（Boot/Meta/SlotA/SlotB）及跳转前关中断/清 NVIC/改 VTOR 的完整原因" }
+            ],
+            resources: [
+              { name: "Zero to main(): Linker Scripts", type: "顶流神文", url: "https://interrupt.memfault.com/blog/how-to-write-linker-scripts-for-firmware", desc: "最透彻的嵌入式链接脚本与 .data/.bss 加载机制图解" },
+              { name: "Zero to main(): Bootloader 原理", type: "顶流神文", url: "https://interrupt.memfault.com/blog/how-to-write-a-bootloader-from-scratch", desc: "从零拆解中断向量表、MSP 切换与工业级 Bootloader 跳转细节" },
+              { name: "你的 H743 Bootloader 源码", type: "真机对照", url: "https://github.com/jjz-zzj/stm32h743-cabinet-monitor", desc: "对照你刚跑通的 v9.0 仓库里 boot_main.c 和 ota_service.c 复盘" }
+            ],
+            qas: [
+              {
+                q: "面试高频：STM32 上电复位后，到执行 main() 第一行代码之前经历了什么？",
+                a: "① 硬件从向量表首地址（<code>0x08000000</code>）取出主栈指针 <b>MSP</b>；② 从 <code>+4</code> 地址取出 <b>Reset_Handler</b> 入口地址并跳转；③ 执行 <code>SystemInit()</code> 配置 FPU/时钟初始态与默认 <code>SCB->VTOR</code>；④ 进入 C 运行库 <code>__main</code>，把有初值的全局变量（<code>.data</code>）从 Flash 搬到 RAM，把无初值变量（<code>.bss</code>）全部清零；⑤ 最终跳转到用户 <code>main()</code>。"
+              },
+              {
+                q: "面试高频：Bootloader 跳转 App 前为什么要关中断、关 SysTick 并修改 SCB->VTOR？",
+                a: "如果不关全局中断和 SysTick，在切换 MSP 和重映射向量表的瞬间一旦触发中断，CPU 仍会跳回 Bootloader 的旧 ISR 导致 <b>HardFault</b>；App 启动后必须把 <code>SCB->VTOR</code> 指向自身槽位首地址（如 Slot A 的 <code>0x08040000</code> 或 Slot B 的 <code>0x08100000</code>）并重新开启中断，后续外设中断才能正确路由到 App 的中断服务函数。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "阶段 2（第 3~4 周）：硬件电路直觉 & 从杜邦线进化到自己画 PCB",
+        goal: "借助可视化电路仿真与逻辑分析仪建立模电/接口直觉，亲手画出一块 STM32H743 扩展底板 PCB",
+        weeks: [
+          {
+            id: "w3",
+            tag: "第 3 周 · 硬件直觉",
+            title: "推挽/开漏、三极管/MOS 驱动、光耦隔离与电源/RC 滤波",
+            anchor: "全部对应你板上的真实电路：SHT30 开漏上拉、W25Q64 HOLD# 悬空锁死、彩屏背光 Q1 三极管、PE4 光耦继电器与反客 MT3410LB DC-DC！",
+            tasks: [
+              { id: "w3_t1", kind: "hw",     text: "在 Falstad 亲手搭建并观察 5 个电路波形：开漏+上拉电阻、NPN 三极管开关、NMOS+续流二极管、光耦隔离继电器、RC 低通滤波" },
+              { id: "w3_t2", kind: "theory", text: "学习 TI Precision Labs 的《Data Converters (ADC)》前 4 节，吃透采样保持电容、输入阻抗与抗混叠 RC 滤波器" },
+              { id: "w3_t3", kind: "theory", text: "对比 LDO（如 W5500 板载 AMS1117）与 DC-DC（反客 MT3410LB）的效率、压差、发热与纹波差异，理解 0.1uF+10uF 去耦电容配合" },
+              { id: "w3_t4", kind: "hw",     text: "用 30 元逻辑分析仪 + PulseView 实测自己板子的 SHT30 (I2C1) 与 ILI9341 (SPI1) 真实波形并协议解码截图存档" }
+            ],
+            resources: [
+              { name: "Falstad 在线动态电路仿真", type: "交互仿真", url: "https://www.falstad.com/circuit/", desc: "浏览器直接拖拽元器件，实时看电流流动动画与虚拟示波器" },
+              { name: "TI Precision Labs - ADC 专题", type: "官方视频", url: "https://www.ti.com/video/series/precision-labs/ti-precision-labs-analog-to-digital-converters-adcs.html", desc: "德州仪器免费圣经课（带中文字幕），讲透 ADC 前端与采样滤波" },
+              { name: "All About Circuits 开源教材", type: "免费教科书", url: "https://www.allaboutcircuits.com/textbook/", desc: "英文原版免费模电/数电/半导体图解教材，三极管、MOS 与滤波器讲解极透彻" },
+              { name: "PulseView (sigrok) 逻辑分析仪", type: "开源软件", url: "https://sigrok.org/", desc: "免费开源逻辑分析仪软件，自动解码 I2C/SPI/UART/Modbus/QSPI" }
+            ],
+            qas: [
+              {
+                q: "面试高频：为什么 I2C 总线必须用开漏输出（Open-Drain）加外部上拉电阻？",
+                a: "① <b>防总线短路</b>：I2C 是多主多从共享总线，如果用推挽输出，一个设备拉高、另一个拉低会直接 3.3V 短路到 GND 烧毁 IO；开漏只能拉低或释放高阻，靠上拉电阻拉高实现「线与」逻辑，天然支持多主仲裁与时钟拉伸；② <b>兼容不同电平</b>：上拉到不同电压域即可轻松电平匹配。"
+              },
+              {
+                q: "面试高频：驱动继电器线圈或直流电机时，为什么要并联续流二极管？",
+                a: "继电器线圈和电机都是<b>感性负载</b>，根据 <code>V = L · di/dt</code>，三极管/MOS 管瞬间关断时电流骤降会产生极高的反向感应电动势（可达几十上百伏），直接击穿驱动管和 MCU；反向并联续流二极管可在关断瞬间为线圈电流提供泄放回路，把反压钳位在约 0.7V。"
+              }
+            ]
+          },
+          {
+            id: "w4",
+            tag: "第 4 周 · 原理图与 PCB",
+            title: "读懂原理图、RS485 差分物理层与立创 EDA 实战画扩展底板",
+            anchor: "把你桌上那一堆杜邦线模块（SHT30/彩屏/W5500/RS485/继电器/蜂鸣器）整合画成一块整洁的 FK743M2 扩展底板 PCB，直接免费打样！",
+            tasks: [
+              { id: "w4_t1", kind: "theory", text: "学习 TI Precision Labs《Interface》中的 RS-485 与 I2C 专题：掌握差分抗共模原理、120Ω 终端电阻与失效保护偏置电阻" },
+              { id: "w4_t2", kind: "hw",     text: "在嘉立创 OSHWHub 精读 2 个高星 STM32 开源底板工程，重点看电源防反接、TVS 静电保护、晶振包地与去耦电容摆法" },
+              { id: "w4_t3", kind: "hw",     text: "用立创 EDA（或 KiCad）绘制「FK743M2 工业机柜监控扩展底板」原理图，严格按你的无冲突引脚映射表连线并做 DRC 校验" },
+              { id: "w4_t4", kind: "hw",     text: "完成 2 层 PCB 布局布线（电源加粗、模拟/数字地隔离、丝印清晰），用嘉立创免费打样券下单制板并焊接联调！" }
+            ],
+            resources: [
+              { name: "TI Precision Labs - RS-485 专题", type: "官方视频", url: "https://www.ti.com/video/series/precision-labs/ti-precision-labs-rs-485.html", desc: "工业界权威讲解 RS-485 差分总线、终端电阻与失效保护偏置设计" },
+              { name: "嘉立创开源硬件平台 OSHWHub", type: "开源工程", url: "https://oshwhub.com/", desc: "海量开源 STM32 原理图与 PCB，直接抄读优秀布线与接口电路" },
+              { name: "立创 EDA 专业版", type: "免费 EDA", url: "https://lceda.cn/", desc: "上手最快的中文免费 EDA，无缝对接器件库与每月免费打样" },
+              { name: "TI RS-485 设计指南 (SLLA272D)", type: "官方 PDF", url: "https://www.ti.com/lit/an/slla272d/slla272d.pdf", desc: "德州仪器经典硬件应用笔记，涵盖差分走线、TVS 防护与防反射计算" }
+            ],
+            qas: [
+              {
+                q: "面试高频：RS485 为什么比普通 UART 抗干扰强、传得远？120Ω 电阻起什么作用？",
+                a: "RS485 采用<b>差分信号传输</b>（用 A-B 两线电压差表示 0/1），外界电磁干扰会同时耦合到双绞线两根线上（共模干扰），接收端做减法直接抵消，因此能传上千米；总线两端并联 <b>120Ω 终端电阻</b> 是为了与双绞线特征阻抗匹配，吸收高速信号到达末端时的反射波，防止波形振铃导致误码。"
+              },
+              {
+                q: "面试高频：画 PCB 时去耦电容为什么要紧贴芯片电源脚？0.1uF 和 10uF 为何要并联？",
+                a: "芯片高速翻转时会瞬间抽取脉冲电流，PCB 走线有寄生电感，去耦电容离得越近回流路径越小、电源跌落越小；<b>10uF 负责低频大电流储能</b>（但等效串联电感 ESL 较大，高频失效），<b>0.1uF 陶瓷电容负责滤除 MHz 级高频噪声</b>，一大一小并联覆盖宽频段电源滤波。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "阶段 3（第 5~6 周）：MCU 外设深挖、STM32H7 DMA/Cache & 车载 CAN 总线",
+        goal: "攻克大厂最爱深挖的 DMA+IDLE、Cortex-M7 D-Cache 一致性、TCP 抓包实证以及汽车电子必考的 CAN 总线",
+        weeks: [
+          {
+            id: "w5",
+            tag: "第 5 周 · 性能与协议",
+            title: "UART+DMA+IDLE 零拷贝收帧、H7 D-Cache 一致性与 Wireshark 抓包",
+            anchor: "直接升级你的 H743 机柜项目：把 USART2 从单字节中断升级为 DMA+IDLE+FreeRTOS 任务通知，并用 Wireshark 实抓你的 100KB/s OTA 报文！",
+            tasks: [
+              { id: "w5_t1", kind: "theory", text: "精读 ST 官方应用笔记 AN4839，彻底掌握 Cortex-M7 I-Cache/D-Cache 与 DMA 冲突原理，及 MPU Non-Cacheable / Clean & Invalidate 解法" },
+              { id: "w5_t2", kind: "lab",    text: "精读 GitHub MaJerle/stm32-usart-uart-dma-rx-tx，把你 H743 项目的 USART2 升级为「DMA 循环缓冲 + IDLE 空闲中断 + FreeRTOS 任务通知」" },
+              { id: "w5_t3", kind: "lab",    text: "用 Wireshark 抓取你板子 192.168.10.100 的一次 Modbus-TCP 和一次 A/B OTA 升级，亲眼核对 TCP 三次握手、0xAA 0x55 二进制帧与 ACK" },
+              { id: "w5_t4", kind: "theory", text: "整理 SPI 四种模式（CPOL/CPHA）与 I2C 死锁 9 脉冲恢复机制，对照你项目的 SPI1(12.5MHz)/SPI2(6.25MHz)/I2C1 笔记复盘" }
+            ],
+            resources: [
+              { name: "ST 官方 AN4839 (H7 Cache 圣经)", type: "官方 PDF", url: "https://www.st.com/resource/en/application_note/an4839-level-1-cache-on-stm32f7-series-and-stm32h7-series-stmicroelectronics.pdf", desc: "STM32H7 DMA 与 D-Cache 一致性问题最权威官方解决方案" },
+              { name: "MaJerle / stm32-usart-dma-rx-tx", type: "GitHub 标杆", url: "https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx", desc: "STM32 社区公认的 UART + DMA + IDLE 不定长收帧黄金范本" },
+              { name: "Wireshark 开源网络抓包工具", type: "开源软件", url: "https://www.wireshark.org/", desc: "直接抓你 W5500 的 TCP/Modbus-TCP/HTTP/OTA 帧，直观理解网络栈" },
+              { name: "ST 官方 STM32CubeH7 例程库", type: "GitHub 官方", url: "https://github.com/STMicroelectronics/STM32CubeH7", desc: "ST 官方开源 H7 固件包，直接对照查 DMA/MPU/QSPI/FDCAN 标杆源码" }
+            ],
+            qas: [
+              {
+                q: "面试高频：STM32H7 开启 D-Cache 后，DMA 接收数据为什么经常读到旧值？怎么解决？",
+                a: "因为 DMA 直接把外设数据搬进物理 SRAM，绕过了 CPU 的 D-Cache；CPU 读缓冲区时命中了 Cache 里的旧副本（<b>Cache 一致性问题</b>）。<br><b>两种工业解法</b>：① <b>MPU 配置法（最推荐）</b>：通过 MPU 把 DMA 缓冲区所在的 SRAM 区域设为 Non-Cacheable（或放进本身不走 Cache 的 DTCM，注意 H7 普通 DMA1/2 不能访问 DTCM，需放 D2 SRAM1/2）；② <b>软件维护法</b>：DMA 发前调 <code>SCB_CleanDCache_by_Addr</code>，收后调 <code>SCB_InvalidateDCache_by_Addr</code>（注意 32 字节对齐）。"
+              },
+              {
+                q: "面试高频：串口接收不定长数据有哪些方案？哪种最好？",
+                a: "① <b>单字节中断 + 定时超时判帧</b>（实现简单，适合 9600 低波特率如 Modbus-RTU，但高速时中断太频繁）；② <b>DMA 循环缓冲 + UART IDLE 空闲中断（工业首选！）</b>：接收期间完全不占 CPU，整帧收完总线空闲 1 字节时间才进一次 IDLE 中断，再通过 FreeRTOS 任务通知唤醒解析任务，做到高速零丢包、低 CPU 占用。"
+              }
+            ]
+          },
+          {
+            id: "w6",
+            tag: "第 6 周 · 车载与测控",
+            title: "零硬件解锁 STM32H7 FDCAN 总线、编码器对比 & 16 位 ADC 滤波",
+            anchor: "直击比亚迪/汽车电子/新能源电控必考题！你的 STM32H743 原生内置 FDCAN，不用买收发器就能开内部环回模式做完整收发滤波实操！",
+            tasks: [
+              { id: "w6_t1", kind: "theory", text: "吃透 CAN 总线核心原理：显性 0 / 隐性 1 差分电平、ID 非破坏性逐位仲裁（ID 越小优先级越高）、标准帧结构、位时序与采样点" },
+              { id: "w6_t2", kind: "lab",    text: "在 H743 上新建/扩展 FDCAN1 内部环回模式（Loopback）实验：配置 500kbps、硬件 ID 过滤器、发送 8 字节传感器报文并进 RX FIFO0 中断接收" },
+              { id: "w6_t3", kind: "theory", text: "彻底背熟编码器测速对比：M 法 vs T 法、正交四倍频、STM32 TIM Encoder Mode vs ESP32 硬件 PCNT（把上次面试失分点变加分项！）" },
+              { id: "w6_t4", kind: "lab",    text: "电位器到货后给 H743 接入 16 位 ADC1 + DMA + 滑动均值滤波，同步挂进 mb_regs[5] 与网页/彩屏（顺手给 GitHub 打 v9.1 Tag）" }
+            ],
+            resources: [
+              { name: "TI 官方 CAN 总线圣经 (SLOA101B)", type: "官方 PDF", url: "https://www.ti.com/lit/an/sloa101b/sloa101b.pdf", desc: "系统讲解 CAN 物理层差分电平、非破坏性仲裁、帧格式与终端匹配" },
+              { name: "野火 STM32H7 FDCAN/ADC 章节", type: "中文在线书", url: "https://doc.embedfire.com/mcu/stm32/f767_h743_h750/hal_general/zh/latest/", desc: "对照学习 H743 独有的 FDCAN 报文 RAM 与 16 位 ADC 校准配置" },
+              { name: "armink / FlashDB 开源存储", type: "GitHub 精读", url: "https://github.com/armink/FlashDB", desc: "学习工业级 NOR Flash 磨损均衡与掉电安全设计，进阶你的 W25Q64 模块" }
+            ],
+            qas: [
+              {
+                q: "面试高频（比亚迪/车企必问）：CAN 总线多个节点同时发送冲突怎么办？为什么说它是非破坏性仲裁？",
+                a: "CAN 总线利用「线与」特性（显性电平 0 压倒隐性电平 1）：所有节点在发送 <b>仲裁段（11位/29位 ID）</b> 时边发边回读总线电平；若某节点发了隐性 1 却读到显性 0，说明有更小 ID（更高优先级）的节点正在发，它立刻主动退出发送转为接收，而高优先级节点的数据<b>完整无损继续传输、无需重发</b>，这就是非破坏性逐位仲裁。"
+              },
+              {
+                q: "面试高频（上次面试原题复仇！）：ESP32 和 STM32 读取正交编码器有什么区别？",
+                a: "两者都能纯硬件实现四倍频正反转自动加减计数、零 CPU 中断开销，只是外设名字不同：<b>STM32</b> 用通用定时器（TIM2/3/4）内置的 <b>编码器接口模式（Encoder Mode TI1&TI2）</b>；<b>ESP32</b> 用硬件专门内置的 <b>8 单元 PCNT（脉冲计数器外设）</b>，把 A/B 两相交叉配为脉冲脚和控制脚即可硬件四倍频计数。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "阶段 4（第 7~8 周）：FreeRTOS 内核深度 & 工业级排错/大厂面试冲刺",
+        goal: "打通 RTOS 底层调度与同步机制、掌握 HardFault 现场还原定位技术，完成双项目 30 分钟脱稿压测",
+        weeks: [
+          {
+            id: "w7",
+            tag: "第 7 周 · RTOS 内核",
+            title: "FreeRTOS 调度原理、任务切换三剑客与同步原语深度对比",
+            anchor: "对照你刚跑通的 app_rtos.c（4 任务优先级、osMutexPrioInherit、osDelay 让出 CPU、heap_4 23.9KB 余量与栈高水位）逐层吃透内核！",
+            tasks: [
+              { id: "w7_t1", kind: "theory", text: "精读 FreeRTOS 官方免费书《Mastering the FreeRTOS Real Time Kernel》任务管理、队列、中断与资源管理 4 大核心章" },
+              { id: "w7_t2", kind: "theory", text: "吃透任务切换三剑客（SVC 启动首个任务 / SysTick 节拍 / 最低优先级 PendSV 执行真正压栈切上下文）与 BASEPRI 中断屏蔽" },
+              { id: "w7_t3", kind: "theory", text: "制作一张 IPC 对比表：Queue / 二值信号量 / 计数信号量 / 互斥量（优先级继承，禁 ISR）/ 事件组 / 任务通知（零额外内存）" },
+              { id: "w7_t4", kind: "lab",    text: "精读 RT-Thread 或 FreeRTOS heap_4.c 源码，理解空闲链表合并防碎片机制，并解释清楚自己 Web 诊断页里栈高水位的统计原理" }
+            ],
+            resources: [
+              { name: "FreeRTOS 官方免费权威书", type: "官方 PDF", url: "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book", desc: "官方开源《Mastering the FreeRTOS Real Time Kernel》，RTOS 圣经" },
+              { name: "野火 FreeRTOS 内核实现指南", type: "中文在线书", url: "https://doc.embedfire.com/rtos/freertos/zh/latest/", desc: "中文手把手剖析链表、TCB、PendSV 汇编上下文切换全过程" },
+              { name: "RT-Thread 开源实时操作系统", type: "GitHub 精读", url: "https://github.com/RT-Thread/rt-thread", desc: "国产顶级开源 RTOS，学习清晰的设备驱动框架与工业代码风格" },
+              { name: "Wokwi 在线 FreeRTOS 仿真", type: "在线仿真", url: "https://wokwi.com/", desc: "没带硬件也能在浏览器里写 ESP32/STM32 FreeRTOS 并发实验" }
+            ],
+            qas: [
+              {
+                q: "面试高频：为什么 FreeRTOS 的任务上下文切换要放在最低优先级的 PendSV 中断里，而不是直接在 SysTick 里切？",
+                a: "如果 SysTick 抢占了一个正在执行的硬件外设中断（ISR）并直接在 SysTick 里切换任务，会导致正在运行的外设中断被挂起延迟、甚至破坏异常返回栈帧（触发 UsageFault）；把 PendSV 设为<b>最低中断优先级</b>，SysTick 只挂起 PendSV 标志，等所有高优先级硬件中断全部执行完毕后再统一安全切上下文，既保证实时性又保证安全。"
+              },
+              {
+                q: "面试高频：互斥量（Mutex）和二值信号量有什么本质区别？为什么不能在中断里用互斥量？",
+                a: "① <b>所有权与优先级继承</b>：互斥量有「谁上锁谁解锁」的所有权概念，且具备<b>优先级继承机制</b>（高优任务等锁时，临时抬升持锁低优任务的优先级，防止优先级反转）；二值信号量没有所有权和优先级继承，专门用于同步（如中断通知任务）；② 中断不是任务、没有优先级可继承且绝不能阻塞等待，所以 ISR 里严禁获取互斥量。"
+              }
+            ]
+          },
+          {
+            id: "w8",
+            tag: "第 8 周 · 排错与拿 Offer",
+            title: "HardFault 栈回溯实战、系统容错复盘与双项目脱稿模拟面",
+            anchor: "把你亲手做过的 H743 机柜系统（v1.0~v9.0）与 ESP32 平衡小车彻底打磨成 30 分钟无懈可击的技术主场！",
+            tasks: [
+              { id: "w8_t1", kind: "theory", text: "精读 Memfault《How to debug a HardFault on ARM Cortex-M》，记住异常压栈顺序（R0~R3, R12, LR, PC, xPSR）与 CFSR/BFAR 寄存器" },
+              { id: "w8_t2", kind: "lab",    text: "在 H743 Keil Debug 下故意制造一次空指针 HardFault，亲手通过 Register + Disassembly + Call Stack 精准反查出崩溃 C 代码行号" },
+              { id: "w8_t3", kind: "lab",    text: "完整复盘《面试复盘-七月初嵌软实习》，把卡尔曼 5 个公式、ESP32 PCNT、三环 PID 差速代码与 H743 OTA 回滚全部脱稿讲通" },
+              { id: "w8_t4", kind: "lab",    text: "录制 2 遍 3 分钟自我介绍 + 15 分钟 H743 架构讲解视频（边展示 GitHub 9 个 Tag + Qt 6 上位机 + 彩屏实机），回看打磨表达" }
+            ],
+            resources: [
+              { name: "Cortex-M HardFault 排错圣经", type: "顶流神文", url: "https://interrupt.memfault.com/blog/cortex-m-hardfault-debug/", desc: "手把手教你通过 CFSR/HFSR/PC/LR 寄存器精准定位嵌入式死机现场" },
+              { name: "FreeRTOS 官方文档总站", type: "官方文档", url: "https://www.freertos.org/Documentation/00-Overview", desc: "速查栈溢出钩子 vApplicationStackOverflowHook 与 configASSERT 用法" },
+              { name: "你的在线嵌入式学习手帐主站", type: "复盘沉淀", url: "index.html", desc: "把每周排坑笔记与高频考点同步记进手帐易错本，持续滚动复习" }
+            ],
+            qas: [
+              {
+                q: "面试高频：单片机现场运行突然进入 HardFault 死机，你怎么一步步定位根因？",
+                a: "① <b>查错误状态寄存器</b>：读 <code>SCB->CFSR</code>（区分 MemManage / BusFault / UsageFault，比如除零、非对齐访问或非法地址），若 <code>BFARVALID=1</code> 直接读 <code>SCB->BFAR</code> 拿到非法访问地址；② <b>还原崩溃 PC 指针</b>：看 <code>LR (EXC_RETURN)</code> Bit 2 判断当时用的是 MSP 还是 PSP（FreeRTOS 任务一般用 PSP），从该栈帧偏移 <code>+24</code> 取出硬件自动压栈的 <b>PC</b>，在 Keil 反汇编或 <code>.map</code> 文件中直接定位到罪魁祸首代码行；③ 常见元凶优先排查：<b>任务栈溢出、空/野指针、DMA 越界、中断里调非 FromISR API</b>。"
+              },
+              {
+                q: "面试高频：讲一个你项目里排查最久、最有成就感的底层硬件/系统 Bug？",
+                a: "直接讲你的 <b>W25Q64 QSPI 返回 0x000000 排错</b> 或 <b>STM32H7 双 Bank A/B OTA 试跑与 HTTP 空闲预连接防霸占</b>：① 现象：启用 50MHz QUADSPI 读 JEDEC ID 恒返回 <code>000000</code>；② 排查：对照反客原理图和 <code>HAL_QSPI_MspInit</code>，定位出双根因——CubeMX 默认 <code>GPIO_SPEED_FREQ_LOW</code> 跑不动 50MHz 拉平边沿 + 板载 <code>HOLD#(PD13)/WP#(PE2)</code> 无外部上拉电阻在 1-line 模式下悬空锁死；③ 解决与验证：改 <code>VERY_HIGH</code> + 开启内部 <code>PULLUP</code> + 软复位唤醒，瞬间读出 <code>EF4017</code> 并跑通掉电黑匣子。"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const TOOLBOX = [
+      { name: "Falstad Circuit Simulator", type: "硬件仿真", url: "https://www.falstad.com/circuit/", desc: "浏览器动态电流仿真，零门槛直观吃透模电、三极管、光耦与滤波器" },
+      { name: "Compiler Explorer (Godbolt)", type: "汇编对照", url: "https://godbolt.org/", desc: "实时查看 C 代码编译出的 ARM Cortex-M 汇编，专治底层似懂非懂" },
+      { name: "嘉立创开源硬件 OSHWHub", type: "开源 PCB", url: "https://oshwhub.com/", desc: "抄读海量开源 STM32 原理图与 PCB，配合立创 EDA 每月免费打样" },
+      { name: "KiCad (开源 EDA + ngspice)", type: "PCB/仿真", url: "https://www.kicad.org/", desc: "国际主流完全免费开源 EDA，内置 ngspice 电路仿真与多层 PCB 设计" },
+      { name: "STM32H743 官方手册与勘误中心", type: "官方文档", url: "https://www.st.com/en/microcontrollers-microprocessors/stm32h743-753.html", desc: "ST 官方 RM0433 参考手册、数据手册与勘误表直达，遇怪病必查原厂文档" },
+      { name: "PulseView (sigrok)", type: "逻辑分析仪", url: "https://sigrok.org/", desc: "开源协议分析软件，配 30 元逻辑分析仪直接抓 I2C/SPI/UART/QSPI 波形" },
+      { name: "Wireshark", type: "网络抓包", url: "https://www.wireshark.org/", desc: "抓包分析你 W5500 的 TCP / Modbus-TCP / HTTP / OTA 真实字节流" },
+      { name: "Wokwi 在线仿真", type: "MCU 仿真", url: "https://wokwi.com/", desc: "浏览器直接运行 ESP32/STM32 + FreeRTOS + 传感器 + 虚拟逻辑分析仪" }
+    ];
+
+    let state = { done: {}, notes: {}, theme: "dark" };
+    let activePhase = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.done = parsed.done || {};
+          state.notes = parsed.notes || {};
+          state.theme = parsed.theme || "dark";
+        }
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function saveState(msg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+      if (msg) showToast(msg);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("light", state.theme === "light");
+      document.getElementById("themeBtn").textContent = state.theme === "light" ? "🌙 深色" : "☀️ 浅色";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme();
+      saveState();
+    }
+
+    function updateStats() {
+      let totalAll = 0, doneAll = 0;
+      PHASES.forEach(p => {
+        let pt = 0, pd = 0;
+        p.weeks.forEach(w => {
+          let wt = w.tasks.length, wd = 0;
+          w.tasks.forEach(t => { if (state.done[t.id]) wd++; });
+          pt += wt; pd += wd;
+          const pctEl = document.getElementById("wpct_" + w.id);
+          if (pctEl) pctEl.textContent = `${wd}/${wt} (${Math.round(wd * 100 / wt)}%)`;
+        });
+        totalAll += pt; doneAll += pd;
+        const pct = Math.round(pd * 100 / pt);
+        document.getElementById(`p${p.id}Cnt`).textContent = `${pd} / ${pt}`;
+        document.getElementById(`p${p.id}Pct`).textContent = `${pct}%`;
+        document.getElementById(`p${p.id}Bar`).style.width = `${pct}%`;
+      });
+      const tp = totalAll ? Math.round(doneAll * 100 / totalAll) : 0;
+      document.getElementById("totalCountText").textContent = `${doneAll} / ${totalAll}`;
+      document.getElementById("totalPctText").textContent = `${tp}%`;
+      document.getElementById("totalBar").style.width = `${tp}%`;
+    }
+
+    function render() {
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      const onlyUndone = document.getElementById("onlyUndone").checked;
+      const root = document.getElementById("roadmapRoot");
+      root.innerHTML = "";
+
+      const kindMap = {
+        theory: ["理论精读", "tb-theory"],
+        lab:    ["真机实操", "tb-lab"],
+        hw:     ["硬件仿真/画板", "tb-hw"]
+      };
+
+      PHASES.forEach(phase => {
+        if (activePhase !== "all" && String(phase.id) !== activePhase) return;
+
+        const matchingWeeks = phase.weeks.filter(w => {
+          if (!kw) return true;
+          const blob = (
+            phase.title + phase.goal + w.title + w.anchor +
+            w.tasks.map(t => t.text).join(" ") +
+            w.resources.map(r => r.name + r.desc).join(" ") +
+            w.qas.map(q => q.q + q.a).join(" ")
+          ).toLowerCase();
+          return blob.includes(kw);
+        });
+        if (!matchingWeeks.length) return;
+
+        const sec = document.createElement("section");
+        sec.className = "phase-block";
+        sec.innerHTML = `
+          <div class="phase-header">
+            <h2>${phase.title}</h2>
+            <div class="phase-meta">🎯 ${phase.goal}</div>
+          </div>
+          <div class="weeks-grid"></div>
+        `;
+        const grid = sec.querySelector(".weeks-grid");
+
+        matchingWeeks.forEach(w => {
+          const card = document.createElement("article");
+          card.className = "week-card";
+
+          const visibleTasks = onlyUndone ? w.tasks.filter(t => !state.done[t.id]) : w.tasks;
+          const tasksHtml = visibleTasks.length
+            ? visibleTasks.map(t => {
+                const isDone = !!state.done[t.id];
+                const [klbl, kcls] = kindMap[t.kind] || ["任务", "tb-theory"];
+                return `
+                  <label class="task-item ${isDone ? "done" : ""}">
+                    <input type="checkbox" data-tid="${t.id}" ${isDone ? "checked" : ""} />
+                    <span class="task-text">${t.text}</span>
+                    <span class="task-badge ${kcls}">${klbl}</span>
+                  </label>
+                `;
+              }).join("")
+            : `<div style="font-size:12.5px;color:var(--green);padding:6px 2px;">✅ 本周全部任务已打卡通关！</div>`;
+
+          const resHtml = w.resources.map(r => `
+            <a class="res-card" href="${r.url}" target="_blank" rel="noopener">
+              <div class="res-top">
+                <span class="res-name">${r.name} ↗</span>
+                <span class="res-type">${r.type}</span>
+              </div>
+              <div class="res-desc">${r.desc}</div>
+            </a>
+          `).join("");
+
+          const qaHtml = w.qas.map(q => `
+            <details class="qa-card">
+              <summary>${q.q}</summary>
+              <div class="qa-ans">${q.a}</div>
+            </details>
+          `).join("");
+
+          const savedNote = (state.notes[w.id] || "").replace(/</g, "&lt;");
+
+          card.innerHTML = `
+            <div class="week-head">
+              <div>
+                <span class="week-tag">${w.tag}</span>
+                <div class="week-title">${w.title}</div>
+              </div>
+              <div class="week-pct" id="wpct_${w.id}">0/4 (0%)</div>
+            </div>
+            <div class="anchor-box">🔗 <b>项目映射锚点：</b>${w.anchor}</div>
+            <div>
+              <div class="sec-mini">✅ 本周实战打卡清单</div>
+              <div class="task-list">${tasksHtml}</div>
+            </div>
+            <div>
+              <div class="sec-mini">📚 精选直达开源资源</div>
+              <div class="res-list">${resHtml}</div>
+            </div>
+            <div>
+              <div class="sec-mini">🎯 本周通关自测面试题（点击核对答法）</div>
+              ${qaHtml}
+            </div>
+            <div>
+              <div class="sec-mini">📝 本周踩坑与学习心得（自动保存到本机）</div>
+              <textarea class="note-area" data-nid="${w.id}" placeholder="记下你本周仿真的电路现象、抓到的波形截图路径或新悟出的原理...">${savedNote}</textarea>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        root.appendChild(sec);
+      });
+
+      // 绑定勾选与笔记事件
+      root.querySelectorAll('input[type="checkbox"][data-tid]').forEach(cb => {
+        cb.addEventListener("change", e => {
+          const id = e.target.dataset.tid;
+          state.done[id] = e.target.checked;
+          e.target.closest(".task-item").classList.toggle("done", e.target.checked);
+          saveState(e.target.checked ? "✅ 已打卡完成一项任务！" : "已取消打卡");
+          if (onlyUndone) render();
+        });
+      });
+
+      root.querySelectorAll("textarea[data-nid]").forEach(ta => {
+        ta.addEventListener("input", e => {
+          state.notes[e.target.dataset.nid] = e.target.value;
+          saveState();
+        });
+      });
+
+      updateStats();
+    }
+
+    function renderToolbox() {
+      document.getElementById("toolboxGrid").innerHTML = TOOLBOX.map(t => `
+        <a class="res-card" href="${t.url}" target="_blank" rel="noopener">
+          <div class="res-top">
+            <span class="res-name">${t.name} ↗</span>
+            <span class="res-type">${t.type}</span>
+          </div>
+          <div class="res-desc">${t.desc}</div>
+        </a>
+      `).join("");
+    }
+
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "embedded_foundation_progress.json";
+      a.click();
+      showToast("已导出学习进度备份 JSON");
+    }
+
+    function importProgress() {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = ".json";
+      inp.onchange = e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const d = JSON.parse(ev.target.result);
+            state.done = d.done || {};
+            state.notes = d.notes || {};
+            saveState("📥 学习进度导入成功！");
+            render();
+          } catch (err) {
+            alert("JSON 格式无效：" + err.message);
+          }
+        };
+        reader.readAsText(f);
+      };
+      inp.click();
+    }
+
+    document.getElementById("phasePills").addEventListener("click", e => {
+      if (!e.target.classList.contains("pill")) return;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      e.target.classList.add("active");
+      activePhase = e.target.dataset.phase;
+      render();
+    });
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("onlyUndone").addEventListener("change", render);
+
+    loadState();
+    renderToolbox();
+    render();
+  </script>
+</body>
+</html>
